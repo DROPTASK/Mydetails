@@ -3,9 +3,9 @@ import { cn } from "../../lib/utils";
 
 const COLORS: Record<LetterStatus, string> = {
   space: "transparent",
-  vowel: "var(--accent)",
+  vowel: "var(--muted)",
   hidden: "var(--surface-2)",
-  revealed: "#34c759",
+  revealed: "var(--ink)",
 };
 
 /** self=true shows letters; self=false (an opponent's board) shows colour only. */

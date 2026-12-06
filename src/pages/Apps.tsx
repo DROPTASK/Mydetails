@@ -20,23 +20,23 @@ export function Apps() {
           <Link
             to="/apps/strategy-builder"
             onClick={sfxClick}
-            className="surface-elevated p-4 rounded-2xl border-2 border-[var(--accent)]/50 hover:border-[var(--accent)] hover:shadow-lg transition-all flex flex-col justify-between group relative overflow-hidden bg-gradient-to-br from-indigo-500/[0.04] to-purple-500/[0.04]"
+            className="surface-elevated p-4 rounded-2xl border-2 border-[var(--ink)]/40 hover:border-[var(--accent)] hover:shadow-lg transition-all flex flex-col justify-between group relative overflow-hidden bg-[var(--surface)]"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-bold text-lg">
-                  🎯
+                <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center">
+                  <Sparkles className="w-5 h-5" />
                 </div>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[var(--accent)] text-white shadow-sm">
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm">
                   12th Board Strategy
                 </span>
               </div>
               <div>
-                <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-sm text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-bold text-sm text-[var(--ink)] group-hover:underline transition-colors">
                     Strategy Builder (12th)
                   </h3>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--hairline)] shrink-0">
                     CBSE 2025-26
                   </span>
                 </div>
@@ -46,7 +46,7 @@ export function Apps() {
               </div>
             </div>
 
-            <div className="pt-3 mt-2 border-t border-[var(--hairline)] flex items-center justify-between text-xs font-semibold text-[var(--accent)]">
+            <div className="pt-3 mt-2 border-t border-[var(--hairline)] flex items-center justify-between text-xs font-semibold text-[var(--ink)]">
               <span>Open Study Planner</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </div>
@@ -56,18 +56,18 @@ export function Apps() {
           <Link
             to="/apps/python"
             onClick={sfxClick}
-            className="surface-elevated p-4 rounded-2xl border border-[var(--hairline)] hover:border-[var(--accent)]/40 hover:shadow-md transition-all flex flex-col justify-between group"
+            className="surface-elevated p-4 rounded-2xl border border-[var(--hairline)] hover:border-[var(--accent)]/60 hover:shadow-md transition-all flex flex-col justify-between group"
           >
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-lg">
-                🐍
+              <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center">
+                <Terminal className="w-5 h-5" />
               </div>
               <div>
-                <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-sm text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-bold text-sm text-[var(--ink)] group-hover:underline transition-colors">
                     Python Interpreter
                   </h3>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--hairline)] shrink-0">
                     CPython WASM
                   </span>
                 </div>
@@ -77,7 +77,7 @@ export function Apps() {
               </div>
             </div>
 
-            <div className="pt-3 mt-2 border-t border-[var(--hairline)] flex items-center justify-between text-xs font-semibold text-[var(--accent)]">
+            <div className="pt-3 mt-2 border-t border-[var(--hairline)] flex items-center justify-between text-xs font-semibold text-[var(--ink)]">
               <span>Launch IDE</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </div>
@@ -87,18 +87,18 @@ export function Apps() {
           <Link
             to="/projects"
             onClick={sfxClick}
-            className="surface-elevated p-4 rounded-2xl border border-[var(--hairline)] hover:border-[var(--accent)]/40 hover:shadow-md transition-all flex flex-col justify-between group"
+            className="surface-elevated p-4 rounded-2xl border border-[var(--hairline)] hover:border-[var(--accent)]/60 hover:shadow-md transition-all flex flex-col justify-between group"
           >
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold text-lg">
-                📁
+              <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center">
+                <HardDrive className="w-5 h-5" />
               </div>
               <div>
-                <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-sm text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-bold text-sm text-[var(--ink)] group-hover:underline transition-colors">
                     Projects Explorer
                   </h3>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--hairline)] shrink-0">
                     Filesystem
                   </span>
                 </div>
@@ -108,7 +108,7 @@ export function Apps() {
               </div>
             </div>
 
-            <div className="pt-3 mt-2 border-t border-[var(--hairline)] flex items-center justify-between text-xs font-semibold text-[var(--accent)]">
+            <div className="pt-3 mt-2 border-t border-[var(--hairline)] flex items-center justify-between text-xs font-semibold text-[var(--ink)]">
               <span>Browse Path</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </div>
@@ -118,18 +118,18 @@ export function Apps() {
           <Link
             to="/games/8ball-pool"
             onClick={sfxClick}
-            className="surface-elevated p-4 rounded-2xl border border-[var(--hairline)] hover:border-[var(--accent)]/40 hover:shadow-md transition-all flex flex-col justify-between group"
+            className="surface-elevated p-4 rounded-2xl border border-[var(--hairline)] hover:border-[var(--accent)]/60 hover:shadow-md transition-all flex flex-col justify-between group"
           >
             <div className="space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold text-lg">
-                🎱
+              <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center">
+                <Gamepad2 className="w-5 h-5" />
               </div>
               <div>
-                <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-sm text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-bold text-sm text-[var(--ink)] group-hover:underline transition-colors">
                     8-Ball Pool
                   </h3>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--hairline)] shrink-0">
                     Canvas Physics
                   </span>
                 </div>
@@ -139,7 +139,7 @@ export function Apps() {
               </div>
             </div>
 
-            <div className="pt-3 mt-2 border-t border-[var(--hairline)] flex items-center justify-between text-xs font-semibold text-[var(--accent)]">
+            <div className="pt-3 mt-2 border-t border-[var(--hairline)] flex items-center justify-between text-xs font-semibold text-[var(--ink)]">
               <span>Play Now</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </div>

@@ -138,8 +138,8 @@ export function Admin() {
     platform: PlatformId;
   }>({
     type: "connection",
-    title: "Twitter / X",
-    url: "https://x.com/0xUnique_",
+    title: "",
+    url: "",
     image_url: "",
     description: "",
     show_on_home: true,
@@ -708,7 +708,7 @@ export function Admin() {
             >
               <t.icon className="w-3.5 h-3.5" /> {t.label}
               {t.id === "chats" && !!totalUnread && (
-                <span className="min-w-[16px] h-[16px] px-1 rounded-full text-[10px] font-bold flex items-center justify-center" style={{ background: "var(--danger)", color: "#fff" }}>
+                <span className="min-w-[16px] h-[16px] px-1 rounded-full text-[10px] font-bold flex items-center justify-center" style={{ background: "var(--accent)", color: "var(--accent-ink)" }}>
                   {totalUnread}
                 </span>
               )}
@@ -719,8 +719,8 @@ export function Admin() {
         {tab === "status" && (
           <div className="space-y-4 max-w-lg">
             <button onClick={toggleOnline} className="surface p-4 flex items-center gap-3 w-full text-left hover:shadow-md transition-shadow">
-              <span className="icon-btn" style={{ background: isOnline ? "color-mix(in srgb, #34c759 20%, transparent)" : undefined }}>
-                {isOnline ? <Wifi className="w-4 h-4" style={{ color: "#34c759" }} /> : <WifiOff className="w-4 h-4" />}
+              <span className="icon-btn" style={isOnline ? { background: "var(--accent)", color: "var(--accent-ink)" } : undefined}>
+                {isOnline ? <Wifi className="w-4 h-4" /> : <WifiOff className="w-4 h-4" />}
               </span>
               <div>
                 <div className="font-semibold text-sm">{isOnline ? "Online — AI replies off" : "Offline — AI replies on"}</div>
@@ -845,7 +845,7 @@ export function Admin() {
                     <div className="text-xs truncate" style={{ color: "var(--muted)" }}>{c.lastMessage.content}</div>
                   </div>
                   {c.unreadCount > 0 && (
-                    <span className="shrink-0 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold flex items-center justify-center" style={{ background: "var(--danger)", color: "#fff" }}>
+                    <span className="shrink-0 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold flex items-center justify-center" style={{ background: "var(--accent)", color: "var(--accent-ink)" }}>
                       {c.unreadCount}
                     </span>
                   )}
@@ -874,7 +874,7 @@ export function Admin() {
                             className="max-w-[75%] px-3 py-2 text-sm rounded-2xl"
                             style={
                               fromAdmin
-                                ? { background: "var(--accent)", color: "#fff" }
+                                ? { background: "var(--accent)", color: "var(--accent-ink)" }
                                 : { background: "color-mix(in srgb, var(--ink) 6%, transparent)" }
                             }
                           >
@@ -983,7 +983,7 @@ export function Admin() {
                             !isConfigured
                               ? "bg-[var(--surface-2)] text-[var(--muted)] border-[var(--hairline)] hover:text-[var(--ink)] cursor-pointer"
                               : isShown
-                              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25 hover:bg-emerald-500/25"
+                              ? "bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)] hover:opacity-90"
                               : "bg-[var(--surface-2)] text-[var(--muted)] border-[var(--hairline)] hover:text-[var(--ink)]"
                           )}
                           title={
@@ -996,7 +996,7 @@ export function Admin() {
                         >
                           {isShown ? (
                             <>
-                              <Eye className="w-3.5 h-3.5 text-emerald-500" />
+                              <Eye className="w-3.5 h-3.5" />
                               <span>On Home</span>
                             </>
                           ) : (
@@ -1107,11 +1107,11 @@ export function Admin() {
                       className={cn(
                         "px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-all",
                         newOtherSite.show_on_home
-                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25"
+                          ? "bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]"
                           : "bg-[var(--surface)] text-[var(--muted)] border-[var(--hairline)]"
                       )}
                     >
-                      {newOtherSite.show_on_home ? <Eye className="w-3.5 h-3.5 text-emerald-500" /> : <EyeOff className="w-3.5 h-3.5" />}
+                      {newOtherSite.show_on_home ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                       <span>{newOtherSite.show_on_home ? "On Home" : "Hidden"}</span>
                     </button>
 
@@ -1172,11 +1172,11 @@ export function Admin() {
                               className={cn(
                                 "px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 border",
                                 isShown
-                                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25"
+                                  ? "bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]"
                                   : "bg-[var(--surface-2)] text-[var(--muted)] border-[var(--hairline)]"
                               )}
                             >
-                              {isShown ? <Eye className="w-3.5 h-3.5 text-emerald-500" /> : <EyeOff className="w-3.5 h-3.5" />}
+                              {isShown ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                               <span>{isShown ? "On Home" : "Hidden"}</span>
                             </button>
 
@@ -1184,7 +1184,7 @@ export function Admin() {
                               type="button"
                               onClick={() => deleteAsset(site.id, site.title)}
                               disabled={isDeleting}
-                              className="p-1.5 rounded-lg text-red-500 hover:bg-red-500/10 transition-colors"
+                              className="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors"
                               title="Delete site"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1374,7 +1374,7 @@ export function Admin() {
               <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)]">
                 <div>
                   <div className="text-xs font-semibold text-[var(--ink)] flex items-center gap-1.5">
-                    <Eye className="w-4 h-4 text-emerald-500" /> Show on Homepage
+                    <Eye className="w-4 h-4 text-[var(--ink)]" /> Show on Homepage
                   </div>
                   <div className="text-[11px] text-[var(--muted)]">
                     Display this item in the public homepage social/connection links bar.
@@ -1389,13 +1389,13 @@ export function Admin() {
                   className={cn(
                     "px-3 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 border",
                     newAsset.show_on_home
-                      ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+                      ? "bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]"
                       : "bg-[var(--surface)] text-[var(--muted)] border-[var(--hairline)]"
                   )}
                 >
                   {newAsset.show_on_home ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <Check className="w-3.5 h-3.5" />
                       <span>Visible</span>
                     </>
                   ) : (
@@ -1546,18 +1546,7 @@ export function Admin() {
                                 <span>{theme.name}</span>
                               </span>
                             ) : (
-                              <span
-                                className={cn(
-                                  "text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full",
-                                  a.type === "app"
-                                    ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
-                                    : a.type === "photo"
-                                    ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/20"
-                                    : a.type === "game"
-                                    ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20"
-                                    : "bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--hairline)]"
-                                )}
-                              >
+                              <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--hairline)]">
                                 {a.type}
                               </span>
                             )}
@@ -1583,14 +1572,14 @@ export function Admin() {
                           className={cn(
                             "px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all border",
                             isShownOnHome
-                              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25 hover:bg-emerald-500/25"
+                              ? "bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)] hover:opacity-90"
                               : "bg-[var(--surface-2)] text-[var(--muted)] border-[var(--hairline)] hover:text-[var(--ink)]"
                           )}
                           title={isShownOnHome ? "Click to hide from Homepage" : "Click to show on Homepage"}
                         >
                           {isShownOnHome ? (
                             <>
-                              <Eye className="w-3.5 h-3.5 text-emerald-500" />
+                              <Eye className="w-3.5 h-3.5" />
                               <span>On Home</span>
                             </>
                           ) : (
@@ -1606,7 +1595,7 @@ export function Admin() {
                           type="button"
                           onClick={() => deleteAsset(a.id, a.title)}
                           disabled={isDeleting}
-                          className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-red-500 hover:text-red-600 hover:bg-red-500/10 transition-colors shrink-0 flex items-center gap-1 text-xs font-semibold border border-transparent hover:border-red-500/20"
+                          className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors shrink-0 flex items-center gap-1 text-xs font-semibold border border-[var(--hairline)]"
                           title={`Permanently delete "${a.title}"`}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1719,7 +1708,7 @@ export function Admin() {
                         <div className="text-xs font-semibold truncate">{m.title}</div>
                         <div className="text-[10px]" style={{ color: "var(--muted)" }}>{m.release_date?.slice(0, 4) || "TBA"}</div>
                         <div className="text-[10px] flex items-center gap-1 mt-0.5" style={{ color: "var(--muted)" }}>
-                          <Star className="w-3 h-3 text-amber-400 fill-amber-400" /> {m.vote_average?.toFixed(1) ?? "—"}
+                          <Star className="w-3 h-3 text-[var(--ink)] fill-[var(--ink)]" /> {m.vote_average?.toFixed(1) ?? "—"}
                         </div>
                         <div className="text-[10px] mt-1" style={{ color: already ? "var(--muted)" : "var(--accent)" }}>
                           {already ? "Already added" : "Tap to add"}
@@ -1849,7 +1838,7 @@ export function Admin() {
                     </div>
                     <button
                       onClick={() => deleteBollywoodMovie(bm.id)}
-                      className="icon-btn shrink-0 text-red-500 hover:text-red-600"
+                      className="icon-btn shrink-0 text-[var(--muted)] hover:text-[var(--ink)]"
                       style={{ width: 32, height: 32 }}
                       title="Delete movie"
                     >
@@ -1866,7 +1855,7 @@ export function Admin() {
       {/* Floating Action Feedback Toast */}
       {toastMsg && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[var(--ink)] text-[var(--bg)] text-xs font-semibold shadow-2xl border border-[var(--hairline)] transition-all animate-in fade-in slide-in-from-bottom-2">
-          <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+          <Check className="w-4 h-4 text-[var(--bg)] shrink-0" />
           <span>{toastMsg}</span>
         </div>
       )}

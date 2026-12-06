@@ -269,7 +269,7 @@ export function Bollywood() {
                 onClick={() => handleIndustryChange(cat.id)}
                 className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[var(--accent)] text-white shadow-sm scale-105"
+                    ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm scale-105"
                     : "bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--hairline)]"
                 }`}
               >
@@ -318,9 +318,9 @@ export function Bollywood() {
               </div>
 
               {soloScores.total > 0 && (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-2)] text-xs font-bold text-[var(--ink)]">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-2)] text-xs font-bold text-[var(--ink)] border border-[var(--hairline)]">
                   <span>🏆 Session:</span>
-                  <span className="text-emerald-500">{soloScores.won} Wins</span>
+                  <span className="text-[var(--ink)]">{soloScores.won} Wins</span>
                   <span>/</span>
                   <span>{soloScores.total} Rounds</span>
                 </div>
@@ -352,7 +352,7 @@ export function Bollywood() {
                         Lives:
                       </span>
                       {soloState.maxLives >= UNLIMITED_LIVES ? (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-xs font-black flex items-center gap-1 border border-emerald-500/20">
+                        <span className="px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink)] text-xs font-black flex items-center gap-1 border border-[var(--hairline-strong)]">
                           <InfinityIcon className="w-3.5 h-3.5" />
                           <span>Unlimited</span>
                         </span>
@@ -362,9 +362,9 @@ export function Bollywood() {
                             key={i}
                             className="w-4 h-4 transition-colors"
                             style={{
-                              color: i < soloState.livesLeft ? "#e2795a" : "var(--surface-2)",
+                              color: i < soloState.livesLeft ? "var(--ink)" : "var(--surface-2)",
                             }}
-                            fill={i < soloState.livesLeft ? "#e2795a" : "none"}
+                            fill={i < soloState.livesLeft ? "var(--ink)" : "none"}
                           />
                         ))
                       )}
@@ -479,7 +479,7 @@ export function Bollywood() {
               </div>
             </div>
 
-            {multiError && <p className="text-xs font-bold text-red-500">{multiError}</p>}
+            {multiError && <p className="text-xs font-bold text-[var(--ink)]">{multiError}</p>}
 
             <button
               onClick={createRoom}

@@ -423,14 +423,14 @@ export function CommandPalette({
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 transition-colors ${
                         isSelected
-                          ? "bg-[var(--accent)] text-white shadow-sm"
+                          ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm"
                           : "hover:bg-[var(--surface-2)] text-[var(--ink)]"
                       }`}
                     >
                       <div
                         className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                           isSelected
-                            ? "bg-white/20 text-white"
+                            ? "bg-[var(--accent-ink)]/15 text-[var(--accent-ink)]"
                             : "bg-[var(--surface-2)] text-[var(--ink)]"
                         }`}
                       >
@@ -443,7 +443,7 @@ export function CommandPalette({
                         {item.subtitle && (
                           <div
                             className={`text-xs truncate ${
-                              isSelected ? "text-white/80" : "text-[var(--muted)]"
+                              isSelected ? "text-[var(--accent-ink)] opacity-80" : "text-[var(--muted)]"
                             }`}
                           >
                             {item.subtitle}
@@ -453,7 +453,7 @@ export function CommandPalette({
                       <span
                         className={`text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded ${
                           isSelected
-                            ? "bg-white/20 text-white"
+                            ? "bg-[var(--accent-ink)]/15 text-[var(--accent-ink)]"
                             : "bg-[var(--surface-2)] text-[var(--muted)]"
                         }`}
                       >

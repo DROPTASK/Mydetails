@@ -129,7 +129,7 @@ export function BollywoodCreateRoom() {
                 }}
                 className={`flex items-center gap-1.5 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                   industry === cat.id
-                    ? "bg-[var(--accent)] text-white border-[var(--accent)] shadow-sm"
+                    ? "bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)] shadow-sm"
                     : "bg-[var(--surface-2)] text-[var(--ink)] border-[var(--hairline)] hover:border-[var(--accent)]/50"
                 }`}
               >
@@ -147,7 +147,7 @@ export function BollywoodCreateRoom() {
               Lives Per Player
             </label>
             {lives >= UNLIMITED_LIVES && (
-              <span className="text-[11px] font-bold text-emerald-500 flex items-center gap-1">
+              <span className="text-[11px] font-bold text-[var(--ink)] flex items-center gap-1">
                 <InfinityIcon className="w-3.5 h-3.5" />
                 <span>Unlimited Lives Enabled</span>
               </span>
@@ -172,7 +172,7 @@ export function BollywoodCreateRoom() {
           </div>
         </div>
 
-        {error && <p className="text-xs text-red-500 font-bold">{error}</p>}
+        {error && <p className="text-xs text-[var(--ink)] font-bold">{error}</p>}
 
         <button
           onClick={create}

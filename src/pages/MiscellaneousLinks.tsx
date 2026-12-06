@@ -141,9 +141,9 @@ export function MiscellaneousLinks({
         <div className="surface-elevated p-3.5 sm:p-4 rounded-2xl border border-[var(--hairline)]">
           <div className="flex items-center justify-between text-xs text-[var(--muted)] font-medium">
             <span>Total Clicks Forwarded</span>
-            <MousePointerClick className="w-4 h-4 text-emerald-500" />
+            <MousePointerClick className="w-4 h-4 text-[var(--ink)]" />
           </div>
-          <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">
+          <div className="text-2xl font-black text-[var(--ink)] mt-1">
             {totalClicks}
           </div>
         </div>
@@ -151,9 +151,9 @@ export function MiscellaneousLinks({
         <div className="surface-elevated p-3.5 sm:p-4 rounded-2xl border border-[var(--hairline)] col-span-2 sm:col-span-1">
           <div className="flex items-center justify-between text-xs text-[var(--muted)] font-medium">
             <span>Curated by Admin</span>
-            <ShieldCheck className="w-4 h-4 text-amber-500" />
+            <ShieldCheck className="w-4 h-4 text-[var(--ink)]" />
           </div>
-          <div className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">
+          <div className="text-2xl font-black text-[var(--ink)] mt-1">
             {adminLinksCount}
           </div>
         </div>
@@ -265,7 +265,7 @@ export function MiscellaneousLinks({
                     </span>
 
                     {isAdminVerified ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--accent)] text-[var(--accent-ink)] text-[10px] font-bold">
                         <ShieldCheck className="w-3 h-3" />
                         <span>Admin Curated</span>
                       </span>
@@ -275,7 +275,7 @@ export function MiscellaneousLinks({
                       </span>
                     )}
 
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] text-[10px] font-bold">
                       <MousePointerClick className="w-3 h-3" />
                       <span>{link.clicks || 0} visits</span>
                     </span>
@@ -307,7 +307,7 @@ export function MiscellaneousLinks({
                     onClick={() => handleCopy(shortUrl, link.slug)}
                     className={`btn text-xs px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5 transition-all ${
                       isCopied
-                        ? "bg-emerald-500 text-white border-transparent"
+                        ? "bg-[var(--accent)] text-[var(--accent-ink)] border-transparent"
                         : "btn-secondary"
                     }`}
                     title="Copy Short URL"
@@ -343,7 +343,7 @@ export function MiscellaneousLinks({
                   {isAdmin && (
                     <button
                       onClick={() => handleDelete(link)}
-                      className="icon-btn text-rose-500 hover:bg-rose-500/10 rounded-xl"
+                      className="icon-btn text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] rounded-xl"
                       style={{ width: 34, height: 34 }}
                       title="Delete link"
                     >
@@ -426,7 +426,7 @@ export function MiscellaneousLinks({
               exit={{ opacity: 0, scale: 0.95 }}
               className="surface-elevated rounded-3xl p-6 max-w-sm w-full border border-[var(--hairline)] shadow-2xl space-y-4 text-center"
             >
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 mx-auto flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)] text-[var(--ink)] mx-auto flex items-center justify-center">
                 <Trash2 className="w-6 h-6" />
               </div>
               <div className="space-y-1">
@@ -453,7 +453,7 @@ export function MiscellaneousLinks({
                     setLinks((prev) => prev.filter((l) => l.id !== target.id && l.slug !== target.slug));
                     sfxSuccess();
                   }}
-                  className="btn bg-rose-500 hover:bg-rose-600 text-white flex-1 py-2 rounded-xl text-xs font-bold shadow-xs"
+                  className="btn btn-primary flex-1 py-2 rounded-xl text-xs font-bold shadow-xs"
                 >
                   Delete Now
                 </button>

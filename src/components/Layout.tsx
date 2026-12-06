@@ -58,7 +58,7 @@ export function Layout() {
                   className="flex items-center gap-2 group shrink-0"
                   title="Vansh Kumar - Home"
                 >
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent)]/85 text-white flex items-center justify-center font-black text-xs shadow-xs tracking-tight transition-transform group-hover:scale-105">
+                  <div className="w-8 h-8 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center font-black text-xs shadow-xs tracking-tight transition-transform group-hover:scale-105">
                     VK
                   </div>
                   <span className="font-extrabold tracking-tight text-base text-[var(--ink)] leading-none">
@@ -68,7 +68,7 @@ export function Layout() {
 
                 {isRoot ? (
                   <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--surface-2)] text-[11px] font-medium text-[var(--muted)] border border-[var(--hairline)]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink)]" />
                     <span>Class 12 · CBSE</span>
                   </div>
                 ) : (

@@ -42,7 +42,7 @@ function Bubble({ message, grouped }: { message: Message; grouped: boolean }) {
     >
       {!mine && !grouped && (
         <div className="flex items-center gap-1.5 mb-1 px-1 text-[11px] font-semibold text-[var(--muted)]">
-          {isAi ? <Bot className="w-3.5 h-3.5 text-[var(--accent)]" /> : <UserCheck className="w-3.5 h-3.5 text-emerald-500" />}
+          {isAi ? <Bot className="w-3.5 h-3.5 text-[var(--accent)]" /> : <UserCheck className="w-3.5 h-3.5 text-[var(--ink)]" />}
           <span>{isAi ? "Vansh's AI Assistant" : "Vansh Kumar"}</span>
         </div>
       )}
@@ -50,7 +50,7 @@ function Bubble({ message, grouped }: { message: Message; grouped: boolean }) {
         className={cn(
           "px-4 py-2.5 text-[14.5px] leading-relaxed shadow-xs",
           mine
-            ? "rounded-[20px] rounded-br-[4px] bg-[var(--accent)] text-white"
+            ? "rounded-[20px] rounded-br-[4px] bg-[var(--accent)] text-[var(--accent-ink)]"
             : "rounded-[20px] rounded-bl-[4px] bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)]"
         )}
       >
@@ -268,7 +268,7 @@ export function Chat() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
-                className="text-xs font-semibold text-center text-rose-500"
+                className="text-xs font-semibold text-center text-[var(--ink)] bg-[var(--surface-2)] border border-[var(--hairline)] rounded-lg px-3 py-1.5"
               >
                 {error}
               </motion.p>
@@ -300,7 +300,7 @@ export function Chat() {
             sfxClick();
             logout();
           }}
-          className="icon-btn text-[var(--muted)] hover:text-rose-500 transition-colors"
+          className="icon-btn text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
           aria-label="Sign out"
           title="Sign out of chat"
         >

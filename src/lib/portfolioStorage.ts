@@ -24,6 +24,24 @@ export const DUMMY_SEED_URLS = new Set([
   "mailto:itsme@vanshkumar.in",
 ]);
 
+export const STATIC_DUMMY_IDS = new Set([
+  "app-1", "app-2", "app-3", "app-4",
+  "photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6",
+  "interest-1", "interest-2", "interest-3", "interest-4",
+  "link-1", "link-2", "link-3", "link-4", "link-5",
+  "game-1", "game-2", "game-3",
+]);
+
+export function isStaticDummyAsset(a: PortfolioAsset): boolean {
+  if (STATIC_DUMMY_IDS.has(a.id)) {
+    if (a.type === "connection" && a.url && a.url.trim() && !DUMMY_SEED_URLS.has(a.url.trim())) {
+      return false;
+    }
+    return true;
+  }
+  return false;
+}
+
 /**
  * Checks whether a social asset is legitimately set/configured by the admin and enabled for the homepage.
  */
@@ -105,7 +123,8 @@ export function getCustomAssets(): PortfolioAsset[] {
     const raw = localStorage.getItem(STORAGE_KEY_CUSTOM_ASSETS);
     if (!raw) return [];
     const arr = JSON.parse(raw);
-    return Array.isArray(arr) ? arr : [];
+    if (!Array.isArray(arr)) return [];
+    return arr.filter((a) => !isStaticDummyAsset(a));
   } catch {
     return [];
   }
@@ -191,7 +210,7 @@ export async function loadAllPortfolioAssets(): Promise<PortfolioAsset[]> {
   }
 
   const allAssets = Array.from(itemMap.values())
-    .filter((a) => !deletedIds.has(a.id))
+    .filter((a) => !deletedIds.has(a.id) && !isStaticDummyAsset(a))
     .map((a) => {
       // Clean legacy dummy placeholder URLs on connections so unconfigured socials never appear
       if (a.type === "connection" && a.url && DUMMY_SEED_URLS.has(a.url.trim())) {

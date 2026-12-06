@@ -272,7 +272,7 @@ export function Shortener({
             onClick={() => setShowReservedList((p) => !p)}
             className="text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] flex items-center gap-1.5 transition-colors px-2.5 py-1 rounded-lg hover:bg-[var(--surface-2)]"
           >
-            <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
+            <ShieldAlert className="w-3.5 h-3.5 text-[var(--ink)]" />
             <span>Reserved paths ({RESERVED_APP_PATHS.size})</span>
           </button>
         </div>
@@ -286,8 +286,8 @@ export function Shortener({
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden"
             >
-              <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-[var(--ink)] space-y-2">
-                <div className="flex items-center justify-between font-semibold text-amber-700 dark:text-amber-400">
+              <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline-strong)] text-xs text-[var(--ink)] space-y-2">
+                <div className="flex items-center justify-between font-semibold text-[var(--ink)]">
                   <span className="flex items-center gap-1.5">
                     <ShieldAlert className="w-4 h-4" /> Protected In-App Paths
                   </span>
@@ -372,10 +372,10 @@ export function Shortener({
                   <RefreshCw className="w-4 h-4 animate-spin text-[var(--muted)]" />
                 )}
                 {!slugStatus.checking && slugStatus.valid === true && (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                  <CheckCircle2 className="w-4 h-4 text-[var(--ink)]" />
                 )}
                 {!slugStatus.checking && slugStatus.valid === false && (
-                  <AlertCircle className="w-4 h-4 text-red-500" />
+                  <AlertCircle className="w-4 h-4 text-[var(--muted)]" />
                 )}
               </div>
             </div>
@@ -384,7 +384,7 @@ export function Shortener({
             {slugStatus.message && (
               <p
                 className={`text-xs flex items-center gap-1.5 transition-colors ${
-                  slugStatus.valid ? "text-emerald-600 dark:text-emerald-400 font-medium" : "text-red-500 font-medium"
+                  slugStatus.valid ? "text-[var(--ink)] font-medium" : "text-[var(--muted)] font-semibold"
                 }`}
               >
                 {slugStatus.valid ? (
@@ -430,13 +430,13 @@ export function Shortener({
 
           {/* Admin vs Non-Admin Curated Links Inclusion */}
           {isAdmin ? (
-            <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-start sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline-strong)] flex items-start sm:items-center justify-between gap-3">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                  <ShieldCheck className="w-4 h-4 text-[var(--ink)]" />
                   <span className="text-sm font-bold text-[var(--ink)]">Add to My Links (Curated)</span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300">
-                    👑 Admin Verified
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent)] text-[var(--accent-ink)]">
+                    Admin Verified
                   </span>
                 </div>
                 <p className="text-xs text-[var(--muted)]">
@@ -451,7 +451,7 @@ export function Shortener({
                   onChange={(e) => setAddToLinks(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-[var(--surface)] peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500 border border-[var(--hairline)]" />
+                <div className="w-11 h-6 bg-[var(--surface)] peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[var(--ink)] peer-checked:after:bg-[var(--accent-ink)] after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--accent)] border border-[var(--hairline)]" />
               </label>
             </div>
           ) : (
@@ -477,13 +477,13 @@ export function Shortener({
                   onClick={() => setShowAdminUnlock((p) => !p)}
                   className="btn btn-secondary text-xs px-3 py-1.5 rounded-xl font-medium inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
                 >
-                  <Lock className="w-3.5 h-3.5 text-amber-500" />
+                  <Lock className="w-3.5 h-3.5 text-[var(--ink)]" />
                   <span>Admin Unlock</span>
                 </button>
               </div>
 
               {showAdminUnlock && (
-                <div className="p-3.5 rounded-2xl surface border border-amber-500/30 flex flex-col sm:flex-row items-center gap-2">
+                <div className="p-3.5 rounded-2xl surface border border-[var(--hairline-strong)] flex flex-col sm:flex-row items-center gap-2">
                   <input
                     type="password"
                     placeholder="Enter Admin Password"
@@ -508,7 +508,7 @@ export function Shortener({
                     </button>
                   </div>
                   {unlockError && (
-                    <span className="text-xs text-rose-500 font-semibold">{unlockError}</span>
+                    <span className="text-xs text-[var(--ink)] font-semibold">{unlockError}</span>
                   )}
                 </div>
               )}
@@ -517,11 +517,11 @@ export function Shortener({
 
           {/* Creation Success Banner */}
           {createdSuccess && (
-            <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-3">
+            <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline-strong)] space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                  <span className="text-sm font-bold text-emerald-700 dark:text-emerald-300">
+                  <CheckCircle2 className="w-4 h-4 text-[var(--ink)]" />
+                  <span className="text-sm font-bold text-[var(--ink)]">
                     Short Link Created!
                   </span>
                 </div>
@@ -563,8 +563,8 @@ export function Shortener({
               <div className="flex items-center justify-between text-xs text-[var(--muted)]">
                 <span>
                   {createdSuccess.add_to_links
-                    ? "⭐ Added to Curated 'My Links'"
-                    : "ℹ️ Your short link is live"}
+                    ? "Added to Curated 'My Links'"
+                    : "Your short link is live"}
                 </span>
               </div>
             </div>
@@ -572,7 +572,7 @@ export function Shortener({
 
           {/* Form Error */}
           {formError && (
-            <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-xs text-red-600 dark:text-red-400 font-medium flex items-center gap-2">
+            <div className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline-strong)] text-xs text-[var(--ink)] font-medium flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{formError}</span>
             </div>
@@ -672,7 +672,7 @@ export function Shortener({
                       </a>
 
                       {item.add_to_links && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--accent)] text-[var(--accent-ink)]">
                           <Check className="w-2.5 h-2.5" /> On /links
                         </span>
                       )}
@@ -705,8 +705,8 @@ export function Shortener({
                     >
                       {isCopied ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-500" />
-                          <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Copied!</span>
+                          <Check className="w-3.5 h-3.5 text-[var(--ink)]" />
+                          <span className="text-[var(--ink)] font-semibold">Copied!</span>
                         </>
                       ) : (
                         <>
@@ -742,7 +742,7 @@ export function Shortener({
 
                     <button
                       onClick={() => handleDelete(item)}
-                      className="icon-btn rounded-xl text-red-500 hover:bg-red-500/10 transition-colors"
+                      className="icon-btn rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors"
                       style={{ width: 34, height: 34 }}
                       title="Delete link"
                     >
@@ -821,7 +821,7 @@ export function Shortener({
               exit={{ opacity: 0, scale: 0.95 }}
               className="surface-elevated rounded-3xl p-6 max-w-sm w-full border border-[var(--hairline)] shadow-2xl space-y-4 text-center"
             >
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 mx-auto flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)] text-[var(--ink)] mx-auto flex items-center justify-center">
                 <Trash2 className="w-6 h-6" />
               </div>
               <div className="space-y-1">
@@ -848,7 +848,7 @@ export function Shortener({
                     setLinks((prev) => prev.filter((l) => l.id !== target.id && l.slug !== target.slug));
                     sfxSuccess();
                   }}
-                  className="btn bg-rose-500 hover:bg-rose-600 text-white flex-1 py-2 rounded-xl text-xs font-bold shadow-xs"
+                  className="btn btn-primary flex-1 py-2 rounded-xl text-xs font-bold shadow-xs"
                 >
                   Delete Now
                 </button>

@@ -44,7 +44,7 @@ export function PlayerBadge({
         />
         <button
           type="submit"
-          className="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center hover:opacity-90 cursor-pointer"
+          className="w-6 h-6 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center hover:opacity-90 cursor-pointer"
           title="Save name"
         >
           <Check className="w-3.5 h-3.5" />
@@ -71,7 +71,7 @@ export function PlayerBadge({
       className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--hairline)] hover:border-[var(--accent)] text-xs font-semibold text-[var(--ink)] transition-all cursor-pointer group shadow-2xs"
       title="Click to edit your nickname"
     >
-      <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+      <div className="w-2 h-2 rounded-full bg-[var(--ink)] animate-pulse" />
       <span className="font-bold">{user.name}</span>
       <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-[var(--surface)] text-[var(--accent)] font-bold">
         #{user.id}

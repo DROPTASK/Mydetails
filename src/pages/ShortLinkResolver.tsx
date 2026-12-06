@@ -145,8 +145,8 @@ export function ShortLinkResolver() {
         </div>
 
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--hairline)] text-[var(--ink)] text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[var(--ink)] animate-ping" />
             <span>Redirecting now</span>
           </div>
 
@@ -184,12 +184,12 @@ export function ShortLinkResolver() {
   if (notFound) {
     return (
       <div className="min-h-[55vh] flex flex-col items-center justify-center text-center p-6 space-y-6 max-w-md mx-auto">
-        <div className="w-16 h-16 rounded-3xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+        <div className="w-16 h-16 rounded-3xl bg-[var(--surface-2)] border border-[var(--hairline)] text-[var(--ink)] flex items-center justify-center">
           <AlertTriangle className="w-8 h-8" />
         </div>
 
         <div className="space-y-2">
-          <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider">
             404 Link Not Found
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">

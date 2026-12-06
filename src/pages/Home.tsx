@@ -12,13 +12,10 @@ import { ProfileSwap } from "../components/ProfileSwap";
 import { SocialLinks } from "../components/SocialLinks";
 import { sfxClick } from "../lib/sound";
 import { supabase, type PortfolioAsset, type AboutBio } from "../lib/supabase";
-import { DEFAULT_PORTFOLIO_ASSETS, DEFAULT_ABOUT_BIO } from "../lib/fallbackData";
+import { DEFAULT_ABOUT_BIO } from "../lib/fallbackData";
 
-const defaultFeaturedApps = DEFAULT_PORTFOLIO_ASSETS.filter((a) => a.type === "app").slice(0, 4);
-const defaultCounts: Record<string, number> = DEFAULT_PORTFOLIO_ASSETS.reduce((acc, curr) => {
-  acc[curr.type] = (acc[curr.type] || 0) + 1;
-  return acc;
-}, {} as Record<string, number>);
+const defaultFeaturedApps: PortfolioAsset[] = [];
+const defaultCounts: Record<string, number> = {};
 
 const container = {
   hidden: {},
@@ -69,6 +66,8 @@ export function Home() {
       .then(({ data }) => {
         if (data && data.length > 0) {
           setFeaturedApps(data as PortfolioAsset[]);
+        } else {
+          setFeaturedApps([]);
         }
       });
 
@@ -124,15 +123,14 @@ export function Home() {
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="relative flex h-2.5 w-2.5 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--ink)]"></span>
           </span>
           <div className="min-w-0">
             <span className="font-semibold text-[var(--ink)] block truncate">
-              {bio?.status_title || "Class 11 CS • Arjuna JEE 2.0"}
+              {bio?.status_title || "Active"}
             </span>
             <span className="text-[var(--muted)] text-xs block truncate">
-              {bio?.status_subtitle || "Building AnonRoom & JeeFlow"}
+              {bio?.status_subtitle || "Available for projects"}
             </span>
           </div>
         </div>
@@ -143,63 +141,52 @@ export function Home() {
         </div>
       </motion.div>
 
-      {/* Featured Projects Spotlight Cards (Database backed) */}
-      <motion.div variants={item} className="w-full space-y-2.5">
-        <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-            Featured Projects
-          </span>
-          <NavLink
-            to="/apps"
-            onClick={sfxClick}
-            className="text-xs font-semibold text-[var(--accent)] hover:underline flex items-center gap-0.5"
-          >
-            <span>View All</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </NavLink>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          {(featuredApps.length > 0 ? featuredApps.slice(0, 2) : [
-            {
-              id: "anonroom",
-              title: "AnonRoom",
-              description: "Ephemeral anonymous live chat rooms with WebSockets.",
-              url: "https://anonroom.vanshkumar.in",
-            },
-            {
-              id: "jeeflow",
-              title: "JeeFlow",
-              description: "JEE 2026 prep planner, syllabus tracker & countdown.",
-              url: "https://jeeflow.vanshkumar.in",
-            },
-          ]).map((app) => (
-            <a
-              key={app.id}
-              href={app.url || "#"}
-              target={app.url ? "_blank" : undefined}
-              rel="noreferrer"
+      {/* Featured Projects Spotlight Cards (Database backed - only shown when projects exist) */}
+      {featuredApps.length > 0 && (
+        <motion.div variants={item} className="w-full space-y-2.5">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+              Featured Projects
+            </span>
+            <NavLink
+              to="/apps"
               onClick={sfxClick}
-              className="surface-elevated p-3.5 rounded-2xl border border-[var(--hairline)] flex flex-col justify-between hover:shadow-md hover:border-[var(--accent)]/40 transition-all group"
+              className="text-xs font-semibold text-[var(--accent)] hover:underline flex items-center gap-0.5"
             >
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--accent)] truncate max-w-[120px]">
-                    {app.title}
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
+              <span>View All</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </NavLink>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {featuredApps.slice(0, 2).map((app) => (
+              <a
+                key={app.id}
+                href={app.url || "#"}
+                target={app.url ? "_blank" : undefined}
+                rel="noreferrer"
+                onClick={sfxClick}
+                className="surface-elevated p-3.5 rounded-2xl border border-[var(--hairline)] flex flex-col justify-between hover:shadow-md hover:border-[var(--accent)]/40 transition-all group"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--accent)] truncate max-w-[120px]">
+                      {app.title}
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
+                  </div>
+                  <p className="text-xs text-[var(--muted)] line-clamp-2 leading-relaxed">
+                    {app.description || "Portfolio project built with modern web technologies."}
+                  </p>
                 </div>
-                <p className="text-xs text-[var(--muted)] line-clamp-2 leading-relaxed">
-                  {app.description || "Portfolio project built with modern web technologies."}
-                </p>
-              </div>
-              <span className="text-[11px] font-semibold text-[var(--accent)] mt-2 inline-block">
-                Open App →
-              </span>
-            </a>
-          ))}
-        </div>
-      </motion.div>
+                <span className="text-[11px] font-semibold text-[var(--accent)] mt-2 inline-block">
+                  Open App →
+                </span>
+              </a>
+            ))}
+          </div>
+        </motion.div>
+      )}
 
       {/* Main Navigation Hub */}
       <motion.div variants={item} className="w-full space-y-2">

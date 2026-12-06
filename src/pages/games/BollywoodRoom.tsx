@@ -814,7 +814,7 @@ export function BollywoodRoom() {
                 className="btn btn-secondary px-2.5 py-1 text-xs font-bold gap-1 cursor-pointer"
                 title="Copy Invite Link"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-[var(--ink)]" /> : <Copy className="w-3.5 h-3.5" />}
                 <span className="hidden sm:inline">{copied ? "Copied" : "Share"}</span>
               </button>
             </div>
@@ -838,16 +838,16 @@ export function BollywoodRoom() {
         <div className="lg:col-span-8 space-y-5">
           {/* Winner Banner */}
           {winnerInfo && (
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-3 shadow-sm animate-in fade-in duration-300">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline-strong)] flex items-center justify-between gap-3 shadow-sm animate-in fade-in duration-300">
               <div className="flex items-center gap-3 min-w-0">
-                <Crown className="w-5 h-5 text-emerald-500 shrink-0 animate-bounce" />
+                <Crown className="w-5 h-5 text-[var(--ink)] shrink-0 animate-bounce" />
                 <div className="min-w-0">
                   <p className="text-xs sm:text-sm font-extrabold text-[var(--ink)] truncate">
                     {isSelfWinner ? (
-                      <span className="text-emerald-500">🎉 You cracked the movie first! +1 pt</span>
+                      <span className="text-[var(--ink)]">🎉 You cracked the movie first! +1 pt</span>
                     ) : (
                       <span>
-                        👑 <strong className="text-emerald-500 font-black">{winnerInfo.winner}</strong> guessed the movie!
+                        👑 <strong className="text-[var(--ink)] font-black">{winnerInfo.winner}</strong> guessed the movie!
                       </span>
                     )}
                   </p>
@@ -882,9 +882,9 @@ export function BollywoodRoom() {
 
           {/* Spectator Banner (WHEN ONE RUNS OUT OF LIVES HE WAITS FOR OTHERS TO PLAY LIVE) */}
           {isSpectating && !winnerInfo && !allLost && (
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-3 shadow-sm animate-in fade-in duration-300">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-[var(--surface-2)] border border-dashed border-[var(--hairline-strong)] flex items-center justify-between gap-3 shadow-sm animate-in fade-in duration-300">
               <div className="flex items-center gap-3 min-w-0">
-                <Eye className="w-5 h-5 text-amber-500 shrink-0 animate-pulse" />
+                <Eye className="w-5 h-5 text-[var(--ink)] shrink-0 animate-pulse" />
                 <div className="min-w-0">
                   <p className="text-xs sm:text-sm font-extrabold text-[var(--ink)] truncate">
                     💀 Out of Lives • Spectating Live
@@ -894,7 +894,7 @@ export function BollywoodRoom() {
                   </p>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-500 text-xs font-bold font-mono shrink-0">
+              <span className="px-2.5 py-1 rounded-full bg-[var(--surface)] text-[var(--ink)] border border-[var(--hairline)] text-xs font-bold font-mono shrink-0">
                 Spectating
               </span>
             </div>
@@ -902,9 +902,9 @@ export function BollywoodRoom() {
 
           {/* All Players Lost Banner */}
           {allLost && (
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-red-500/15 border border-red-500/35 flex items-center justify-between gap-3 shadow-sm animate-in fade-in duration-300">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline-strong)] flex items-center justify-between gap-3 shadow-sm animate-in fade-in duration-300">
               <div className="flex items-center gap-3 min-w-0">
-                <Skull className="w-5 h-5 text-red-500 shrink-0" />
+                <Skull className="w-5 h-5 text-[var(--ink)] shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs sm:text-sm font-extrabold text-[var(--ink)] truncate">
                     💀 All players ran out of lives!
@@ -942,7 +942,7 @@ export function BollywoodRoom() {
                 </span>
 
                 {unlimited ? (
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-xs font-black flex items-center gap-1 border border-emerald-500/20">
+                  <span className="px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink)] text-xs font-black flex items-center gap-1 border border-[var(--hairline-strong)]">
                     <InfinityIcon className="w-3.5 h-3.5" />
                     <span>Unlimited</span>
                   </span>
@@ -954,9 +954,9 @@ export function BollywoodRoom() {
                           key={i}
                           className="w-4 h-4 transition-colors"
                           style={{
-                            color: i < state.livesLeft ? "#e2795a" : "var(--surface-2)",
+                            color: i < state.livesLeft ? "var(--ink)" : "var(--surface-2)",
                           }}
-                          fill={i < state.livesLeft ? "#e2795a" : "none"}
+                          fill={i < state.livesLeft ? "var(--ink)" : "none"}
                         />
                       ))}
                   </div>
@@ -1016,7 +1016,7 @@ export function BollywoodRoom() {
             {/* Spectating Message in place of keyboard */}
             {isSpectating && !winnerInfo && !allLost && (
               <div className="text-center py-6 px-4 rounded-2xl bg-[var(--surface-2)]/50 border border-[var(--hairline)] space-y-2">
-                <Skull className="w-8 h-8 text-amber-500 mx-auto" />
+                <Skull className="w-8 h-8 text-[var(--ink)] mx-auto" />
                 <h4 className="text-sm font-bold text-[var(--ink)]">You are spectating</h4>
                 <p className="text-xs text-[var(--muted)] max-w-sm mx-auto">
                   Your keyboard is paused. Watch the live cards below to see how other players perform!
@@ -1039,12 +1039,12 @@ export function BollywoodRoom() {
                   <span className="font-extrabold text-[var(--ink)] flex items-center gap-1.5">
                     <span
                       className={`w-2 h-2 rounded-full ${
-                        isSpectating ? "bg-amber-500" : "bg-emerald-500"
+                        isSpectating ? "border border-[var(--ink)] bg-transparent" : "bg-[var(--ink)]"
                       }`}
                     />
                     <span>{user.displayName} (You)</span>
                     {isSpectating && (
-                      <span className="text-[10px] font-bold text-amber-500 uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider">
                         • Spectating
                       </span>
                     )}
@@ -1063,7 +1063,7 @@ export function BollywoodRoom() {
                             ? "bg-transparent"
                             : c.status === "hidden"
                             ? "bg-[var(--surface)] text-transparent"
-                            : "bg-emerald-500 text-white"
+                            : "bg-[var(--accent)] text-[var(--accent-ink)]"
                         }`}
                       >
                         {c.status === "hidden" ? "?" : c.char}
@@ -1085,12 +1085,12 @@ export function BollywoodRoom() {
                       <span className="font-bold text-[var(--ink)] truncate max-w-[150px] flex items-center gap-1.5">
                         <span
                           className={`w-2 h-2 rounded-full ${
-                            peerSpectating ? "bg-amber-500" : "bg-emerald-500"
+                            peerSpectating ? "border border-[var(--ink)] bg-transparent" : "bg-[var(--ink)]"
                           }`}
                         />
                         <span className="truncate">{p.nickname}</span>
                         {peerSpectating && (
-                          <span className="text-[10px] font-bold text-amber-500 shrink-0">
+                          <span className="text-[10px] font-bold text-[var(--muted)] shrink-0">
                             (Spectating)
                           </span>
                         )}
@@ -1109,7 +1109,7 @@ export function BollywoodRoom() {
                               st === "space"
                                 ? "bg-transparent"
                                 : st === "revealed" || st === "vowel"
-                                ? "bg-emerald-500 text-white"
+                                ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                                 : "bg-[var(--surface-2)]"
                             }`}
                           >

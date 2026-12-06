@@ -87,16 +87,13 @@ export function LiveStreamChat({
     return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   };
 
-  // Generate pleasant distinct username colors
+  // Generate clean monochrome contrast variations for nicknames
   const getUserColor = (name: string) => {
     const colors = [
-      "text-emerald-400 dark:text-emerald-400",
-      "text-cyan-400 dark:text-cyan-400",
-      "text-amber-400 dark:text-amber-400",
-      "text-violet-400 dark:text-violet-400",
-      "text-rose-400 dark:text-rose-400",
-      "text-sky-400 dark:text-sky-400",
-      "text-fuchsia-400 dark:text-fuchsia-400",
+      "text-[var(--ink)]",
+      "text-[var(--muted)]",
+      "text-zinc-800 dark:text-zinc-200",
+      "text-zinc-700 dark:text-zinc-300",
     ];
     let hash = 0;
     for (let i = 0; i < name.length; i++) {
@@ -116,7 +113,7 @@ export function LiveStreamChat({
           className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[var(--surface)] text-[var(--ink)] border border-[var(--hairline)] shadow-lg hover:bg-[var(--surface-2)] transition-all text-xs font-bold cursor-pointer"
           title="Open Live Chat Stream"
         >
-          <Radio className="w-3.5 h-3.5 text-red-500 animate-pulse" />
+          <Radio className="w-3.5 h-3.5 text-[var(--ink)] animate-pulse" />
           <MessageSquare className="w-3.5 h-3.5" />
           <span>Live Chat ({messages.length})</span>
           <ChevronLeft className="w-3.5 h-3.5" />
@@ -132,8 +129,8 @@ export function LiveStreamChat({
       {/* Stream Header */}
       <div className="flex items-center justify-between px-3.5 py-2.5 bg-[var(--surface-2)]/80 border-b border-[var(--hairline)] select-none shrink-0">
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-500/10 text-red-500 font-bold text-[10px] uppercase tracking-wider border border-red-500/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
+          <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-[10px] uppercase tracking-wider">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-ink)] animate-ping" />
             <span>Live Stream</span>
           </div>
           <span className="text-xs font-bold text-[var(--ink)]">Room Chat</span>
@@ -206,7 +203,7 @@ export function LiveStreamChat({
 
       {/* Cooldown / Anti-spam Alert banner */}
       {cooldownWarning && (
-        <div className="px-3 py-1 bg-amber-500/15 border-t border-amber-500/20 text-amber-500 text-[11px] font-semibold flex items-center gap-1 shrink-0 animate-in fade-in">
+        <div className="px-3 py-1 bg-[var(--surface-2)] border-t border-[var(--hairline-strong)] text-[var(--ink)] text-[11px] font-semibold flex items-center gap-1 shrink-0 animate-in fade-in">
           <AlertCircle className="w-3 h-3 shrink-0" />
           <span>{cooldownWarning}</span>
         </div>

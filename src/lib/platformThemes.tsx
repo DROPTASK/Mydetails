@@ -274,13 +274,13 @@ export const PLATFORM_THEMES: Record<PlatformId, PlatformTheme> = {
   web: {
     id: "web",
     name: "Website / Portfolio",
-    brandColor: "var(--accent)",
-    gradient: "linear-gradient(135deg, var(--accent) 0%, #6366f1 100%)",
-    glow: "rgba(99, 102, 241, 0.4)",
+    brandColor: "#18181b",
+    gradient: "linear-gradient(135deg, #27272a 0%, #09090b 100%)",
+    glow: "rgba(255, 255, 255, 0.25)",
     urlPrefix: "https://",
     exampleUrl: "https://vanshkumar.in",
     usernamePrefix: "",
-    badgeBg: "var(--accent)",
+    badgeBg: "#09090b",
     badgeText: "#ffffff",
     Icon: WebIcon,
   },
@@ -425,8 +425,8 @@ export const AdvancedPfp: React.FC<AdvancedPfpProps> = ({
       {/* Online indicator ping */}
       {isOnline && (
         <span className="absolute top-0 right-0 flex h-3 w-3">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-[var(--bg)]" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--ink)] opacity-60" />
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-[var(--ink)] border-2 border-[var(--bg)]" />
         </span>
       )}
 

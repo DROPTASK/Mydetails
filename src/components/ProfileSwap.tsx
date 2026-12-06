@@ -97,7 +97,7 @@ export function ProfileSwap() {
         {isOnline && (
           <span
             className="absolute bottom-1 right-1 w-4 h-4 rounded-full border-2"
-            style={{ background: "#34c759", borderColor: "var(--bg)" }}
+            style={{ background: "var(--ink)", borderColor: "var(--bg)" }}
             aria-label="Online now"
           />
         )}

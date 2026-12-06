@@ -85,9 +85,7 @@ export function MovieResultModal({
       <div
         className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-white/10 bg-[var(--surface)] text-[var(--ink)] shadow-2xl p-5 sm:p-7 max-h-[92vh] flex flex-col justify-between overflow-y-auto no-scrollbar"
         style={{
-          boxShadow: isWon
-            ? "0 20px 50px -10px rgba(52, 199, 89, 0.25)"
-            : "0 20px 50px -10px rgba(226, 121, 90, 0.25)",
+          boxShadow: "0 20px 50px -10px rgba(0, 0, 0, 0.35)",
         }}
       >
         {/* Close icon button */}
@@ -107,8 +105,8 @@ export function MovieResultModal({
           <div
             className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider shadow-sm ${
               isWon
-                ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
-                : "bg-red-500/15 text-red-500 border border-red-500/30"
+                ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                : "bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)]"
             }`}
           >
             {isWon ? (
@@ -136,7 +134,7 @@ export function MovieResultModal({
           {isMultiplayer && winnerName && (
             <div className="text-xs font-bold text-[var(--muted)]">
               {isSelfWinner ? (
-                <span className="text-emerald-500 font-extrabold">
+                <span className="text-[var(--ink)] font-extrabold">
                   ⚡ You cracked the movie before anyone else! +1 pt
                 </span>
               ) : (
@@ -188,8 +186,8 @@ export function MovieResultModal({
                   </span>
                 )}
                 {movie.vote_average && (
-                  <span className="flex items-center gap-1 text-amber-500 font-bold">
-                    <Star className="w-3.5 h-3.5 fill-amber-500" />
+                  <span className="flex items-center gap-1 text-[var(--ink)] font-bold">
+                    <Star className="w-3.5 h-3.5 fill-[var(--ink)]" />
                     <span>{movie.vote_average.toFixed(1)}</span>
                   </span>
                 )}
@@ -234,7 +232,7 @@ export function MovieResultModal({
         {isMultiplayer && scores && Object.keys(scores).length > 0 && (
           <div className="mt-3 p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-xs">
             <div className="flex items-center gap-1.5 font-bold text-[var(--ink)] mb-2">
-              <Trophy className="w-3.5 h-3.5 text-amber-500" />
+              <Trophy className="w-3.5 h-3.5 text-[var(--ink)]" />
               <span>Room Leaderboard</span>
             </div>
             <div className="flex flex-wrap gap-2">

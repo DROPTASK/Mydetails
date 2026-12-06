@@ -59,7 +59,7 @@ export function TicTacToe() {
             className="w-16 h-16 rounded-2xl surface flex items-center justify-center text-3xl font-extrabold"
             style={{
               color: cell === "X" ? "var(--accent)" : "var(--ink)",
-              outline: result?.line.includes(i) ? "2px solid #34c759" : "none",
+              outline: result?.line.includes(i) ? "2px solid var(--ink)" : "none",
             }}
           >
             {cell}

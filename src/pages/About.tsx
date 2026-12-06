@@ -62,13 +62,13 @@ const DEFAULT_MILESTONES: MilestoneItem[] = [
 
 const DEFAULT_BIO: AboutBio = {
   title: "Hey, I'm Vansh Kumar.",
-  subtitle: "Cinephile • Athiest • Technology",
-  description: "I'm a high-school developer and student based in India. When I'm not balancing physics equations and calculus I architect clean web products with React, TypeScript, and Supabase.",
-  location: "UP, India",
-  curriculum: "CBSE",
-  stack: "TS, React, Python",
-  status_title: "Class 12 CS • CBSE",
-  status_subtitle: "I support decentralization.",
+  subtitle: "Student & Developer",
+  description: "Building clean, high-performance web applications and software systems with React, TypeScript, and modern technologies.",
+  location: "India",
+  curriculum: "Class 12 CS",
+  stack: "TypeScript, React, Python",
+  status_title: "Active",
+  status_subtitle: "Available for projects & collaboration",
 };
 
 const ICON_MAP: Record<string, typeof Layers> = {
@@ -263,7 +263,7 @@ export function About() {
             onClick={copyEmail}
             className="btn btn-secondary px-4 py-2 text-xs sm:text-sm"
           >
-            {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+            {copied ? <Check className="w-4 h-4 text-[var(--ink)]" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? "Copied!" : "Copy Email"}</span>
           </button>
 

@@ -42,7 +42,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         {isDark ? (
           <Moon className="w-3.5 h-3.5 text-[var(--accent)] transition-transform duration-200 rotate-0" />
         ) : (
-          <Sun className="w-3.5 h-3.5 text-amber-600 transition-transform duration-200 rotate-0" />
+          <Sun className="w-3.5 h-3.5 text-[var(--ink)] transition-transform duration-200 rotate-0" />
         )}
       </span>
     </button>

@@ -329,8 +329,8 @@ export async function requestEmailOtp(email: string): Promise<{
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #e4e4e7; border-radius: 16px; background-color: #ffffff;">
       <h2 style="color: #18181b; margin-top: 0; font-size: 20px;">Class 12th Strategy Builder Login</h2>
       <p style="color: #52525b; font-size: 14px;">Here is your 8-digit one-time verification code to log in and sync your study plan:</p>
-      <div style="background-color: #f4f4f5; border: 1px dashed #6366f1; border-radius: 12px; padding: 18px; text-align: center; margin: 20px 0;">
-        <span style="font-size: 32px; font-weight: 800; letter-spacing: 8px; color: #4f46e5; font-family: monospace;">${otp}</span>
+      <div style="background-color: #f4f4f5; border: 1px dashed #09090b; border-radius: 12px; padding: 18px; text-align: center; margin: 20px 0;">
+        <span style="font-size: 32px; font-weight: 800; letter-spacing: 8px; color: #09090b; font-family: monospace;">${otp}</span>
       </div>
       <p style="color: #71717a; font-size: 12px; margin-bottom: 0;">This code is valid for 10 minutes. If you did not request this, you can ignore this email.</p>
     </div>

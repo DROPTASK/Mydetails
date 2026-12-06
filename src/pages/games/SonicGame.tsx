@@ -61,7 +61,7 @@ export function SonicGame() {
               <h1 className="text-xl sm:text-2xl font-black text-[var(--ink)] tracking-tight">
                 Sonic HTML5
               </h1>
-              <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+              <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)]">
                 Green Hill Zone
               </span>
             </div>
@@ -148,7 +148,7 @@ export function SonicGame() {
           <div className="grid sm:grid-cols-3 gap-4 text-xs">
             <div className="surface p-4 rounded-2xl border border-[var(--hairline)] space-y-1.5">
               <div className="flex items-center gap-2 font-bold text-[var(--ink)]">
-                <Smartphone className="w-4 h-4 text-emerald-500" />
+                <Smartphone className="w-4 h-4 text-[var(--ink)]" />
                 <span>Mobile Touch Controls</span>
               </div>
               <p className="text-[var(--muted)] leading-relaxed">
@@ -158,7 +158,7 @@ export function SonicGame() {
 
             <div className="surface p-4 rounded-2xl border border-[var(--hairline)] space-y-1.5">
               <div className="flex items-center gap-2 font-bold text-[var(--ink)]">
-                <Gamepad2 className="w-4 h-4 text-blue-500" />
+                <Gamepad2 className="w-4 h-4 text-[var(--ink)]" />
                 <span>Desktop Keyboard</span>
               </div>
               <p className="text-[var(--muted)] leading-relaxed">
@@ -168,7 +168,7 @@ export function SonicGame() {
 
             <div className="surface p-4 rounded-2xl border border-[var(--hairline)] space-y-1.5">
               <div className="flex items-center gap-2 font-bold text-[var(--ink)]">
-                <Trophy className="w-4 h-4 text-amber-500" />
+                <Trophy className="w-4 h-4 text-[var(--ink)]" />
                 <span>Collect 50 Rings &amp; Win</span>
               </div>
               <p className="text-[var(--muted)] leading-relaxed">

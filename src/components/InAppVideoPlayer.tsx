@@ -1000,15 +1000,15 @@ export function InAppVideoPlayer({
         >
           <div className="flex items-center gap-2 min-w-0">
             {subjectName && (
-              <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/30 shrink-0">
+              <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-white/10 text-zinc-200 border border-white/20 shrink-0">
                 {subjectName}
               </span>
             )}
 
             {/* YouTube Premium Status Badge */}
             {Boolean(localStorage.getItem("vk_strategy_yt_google_user")) && (
-              <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0 flex items-center gap-1" title="YouTube Premium Google account active">
-                <Zap className="w-2.5 h-2.5 text-amber-400 fill-current" />
+              <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-white/15 text-white border border-white/25 shrink-0 flex items-center gap-1" title="YouTube Premium Google account active">
+                <Zap className="w-2.5 h-2.5 text-white fill-current" />
                 <span>Premium Active</span>
               </span>
             )}
@@ -1017,10 +1017,10 @@ export function InAppVideoPlayer({
             {isLiveOrRecorded && (
               <button
                 onClick={handleForcePlayRecorded}
-                className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-red-500/20 text-red-400 border border-red-500/30 shrink-0 flex items-center gap-1 hover:bg-red-500/30 transition-colors cursor-pointer"
+                className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/10 text-zinc-200 border border-white/20 shrink-0 flex items-center gap-1 hover:bg-white/20 transition-colors cursor-pointer"
                 title="Recorded Live Stream: Click to play from 0:00 as recorded lecture"
               >
-                <Radio className="w-2.5 h-2.5 text-red-400 animate-pulse" />
+                <Radio className="w-2.5 h-2.5 text-white" />
                 <span>Recorded Lecture</span>
               </button>
             )}
@@ -1033,8 +1033,8 @@ export function InAppVideoPlayer({
               <span
                 className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0 flex items-center gap-0.5 ${
                   playbackSpeed > 2
-                    ? "bg-amber-500/25 text-amber-300 border border-amber-500/40"
-                    : "bg-purple-500/20 text-purple-300 border border-purple-500/30"
+                    ? "bg-white text-black border border-white"
+                    : "bg-white/15 text-white border border-white/25"
                 }`}
                 title={playbackSpeed > 2 ? `Ultra Speed: ${playbackSpeed}x active` : `Speed: ${playbackSpeed}x`}
               >
@@ -1052,7 +1052,7 @@ export function InAppVideoPlayer({
                 className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-zinc-300 hover:text-white transition-all cursor-pointer flex items-center gap-1 text-[11px] font-semibold backdrop-blur-md"
                 title="Restart recorded stream from 0:00"
               >
-                <RefreshCw className="w-3.5 h-3.5 text-red-400" />
+                <RefreshCw className="w-3.5 h-3.5 text-white" />
                 <span className="hidden sm:inline">Play from 0:00</span>
               </button>
             )}
@@ -1062,7 +1062,7 @@ export function InAppVideoPlayer({
               onClick={toggleSubtitles}
               className={`p-1.5 rounded-xl transition-all cursor-pointer flex items-center justify-center backdrop-blur-md ${
                 subtitlesEnabled
-                  ? "bg-red-600/80 text-white shadow-sm ring-1 ring-red-400 border border-red-500/40"
+                  ? "bg-white text-black shadow-sm ring-1 ring-white/50 border border-white"
                   : "bg-white/10 hover:bg-white/20 border border-white/10 text-zinc-300 hover:text-white"
               }`}
               title={subtitlesEnabled ? "Subtitles: ON (Click to turn OFF, or press C)" : "Subtitles: OFF (Click to turn ON, or press C)"}
@@ -1084,7 +1084,7 @@ export function InAppVideoPlayer({
               }}
               className={`px-2 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1 text-[11px] font-bold backdrop-blur-md ${
                 useNativeControls
-                  ? "bg-red-600 text-white shadow-sm ring-1 ring-red-400"
+                  ? "bg-white text-black shadow-sm ring-1 ring-white/50"
                   : "bg-white/10 hover:bg-white/20 border border-white/10 text-zinc-300 hover:text-white"
               }`}
               title={
@@ -1093,7 +1093,7 @@ export function InAppVideoPlayer({
                   : "Switch to Official Native YouTube Controls (interactive gear & CC on video)"
               }
             >
-              <Tv className="w-3.5 h-3.5 text-red-400" />
+              <Tv className={`w-3.5 h-3.5 ${useNativeControls ? "text-black" : "text-white"}`} />
               <span className="hidden sm:inline">{useNativeControls ? "Native YT" : "Native Mode"}</span>
             </button>
 
@@ -1127,8 +1127,8 @@ export function InAppVideoPlayer({
                 }}
                 className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   isCompleted
-                    ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                    : "bg-emerald-600 hover:bg-emerald-500 text-white shadow"
+                    ? "bg-white/15 text-white border border-white/30"
+                    : "bg-white hover:bg-zinc-200 text-black shadow"
                 }`}
               >
                 {isCompleted ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
@@ -1176,7 +1176,7 @@ export function InAppVideoPlayer({
                     className="absolute inset-0 w-full h-full object-cover opacity-30 filter blur-xs"
                   />
                   <div className="relative z-10 flex flex-col items-center gap-2">
-                    <div className="w-12 h-12 rounded-full border-3 border-red-600 border-t-transparent animate-spin" />
+                    <div className="w-12 h-12 rounded-full border-3 border-white border-t-transparent animate-spin" />
                     <span className="text-xs font-bold text-zinc-300 drop-shadow">
                       {isLiveOrRecorded ? "Starting Recorded Stream..." : "Loading Lecture..."}
                     </span>
@@ -1186,15 +1186,15 @@ export function InAppVideoPlayer({
 
               {/* Subtitle Toast Notification */}
               {subtitleToast && (
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in fade-in zoom-in-95 duration-150 pointer-events-none">
-                  <Captions className="w-3.5 h-3.5 text-red-500" />
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-white/20 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in fade-in zoom-in-95 duration-150 pointer-events-none">
+                  <Captions className="w-3.5 h-3.5 text-white" />
                   <span>{subtitleToast}</span>
                 </div>
               )}
 
               {/* Recorded stream notification */}
               {streamNotice && (
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-full bg-red-600/90 backdrop-blur-md text-white text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in fade-in zoom-in-95 duration-150 pointer-events-none">
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-full bg-white text-black border border-white/20 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in fade-in zoom-in-95 duration-150 pointer-events-none">
                   <Radio className="w-3.5 h-3.5" />
                   <span>{streamNotice}</span>
                 </div>
@@ -1202,8 +1202,8 @@ export function InAppVideoPlayer({
 
               {/* Quality Toast Notification */}
               {qualityToast && (
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in fade-in zoom-in-95 duration-150 pointer-events-none">
-                  <Sliders className="w-3.5 h-3.5 text-purple-400" />
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-white/20 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in fade-in zoom-in-95 duration-150 pointer-events-none">
+                  <Sliders className="w-3.5 h-3.5 text-white" />
                   <span>{qualityToast}</span>
                 </div>
               )}
@@ -1277,7 +1277,7 @@ export function InAppVideoPlayer({
             </>
           ) : (
             <div className="text-center p-6 space-y-1.5 text-zinc-400">
-              <p className="text-sm font-semibold text-rose-400">Invalid YouTube video URL</p>
+              <p className="text-sm font-semibold text-zinc-100">Invalid YouTube video URL</p>
               <p className="text-xs">Please provide a valid YouTube link</p>
             </div>
           )}
@@ -1298,8 +1298,8 @@ export function InAppVideoPlayer({
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between pb-1.5 border-b border-zinc-800">
-                <span className="text-xs font-bold flex items-center gap-1.5">
-                  <Captions className="w-4 h-4 text-red-500" />
+                <span className="text-xs font-bold flex items-center gap-1.5 text-white">
+                  <Captions className="w-4 h-4 text-white" />
                   <span>Subtitle Controls</span>
                 </span>
                 <button
@@ -1317,7 +1317,7 @@ export function InAppVideoPlayer({
                   onClick={toggleSubtitles}
                   className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all ${
                     subtitlesEnabled
-                      ? "bg-red-600 text-white shadow"
+                      ? "bg-white text-black shadow"
                       : "bg-zinc-800 text-zinc-400 hover:text-white"
                   }`}
                 >
@@ -1338,7 +1338,7 @@ export function InAppVideoPlayer({
                           onClick={() => setSubtitlesLanguage(track.languageCode, track)}
                           className={`px-2 py-1.5 rounded-lg text-left text-xs transition-colors flex items-center justify-between cursor-pointer ${
                             isSelected
-                              ? "bg-red-600/20 text-red-400 font-bold border border-red-500/30"
+                              ? "bg-white/15 text-white font-bold border border-white/30"
                               : "hover:bg-zinc-800 text-zinc-300 hover:text-white"
                           }`}
                         >
@@ -1350,7 +1350,7 @@ export function InAppVideoPlayer({
                               </span>
                             )}
                           </div>
-                          {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-red-400 shrink-0" />}
+                          {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0" />}
                         </button>
                       );
                     })
@@ -1363,12 +1363,12 @@ export function InAppVideoPlayer({
                           onClick={() => setSubtitlesLanguage(lang.code)}
                           className={`px-2 py-1.5 rounded-lg text-left text-xs transition-colors flex items-center justify-between cursor-pointer ${
                             isSelected
-                              ? "bg-red-600/20 text-red-400 font-bold border border-red-500/30"
+                              ? "bg-white/15 text-white font-bold border border-white/30"
                               : "hover:bg-zinc-800 text-zinc-300 hover:text-white"
                           }`}
                         >
                           <span>{lang.label}</span>
-                          {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-red-400 shrink-0" />}
+                          {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0" />}
                         </button>
                       );
                     })
@@ -1386,7 +1386,7 @@ export function InAppVideoPlayer({
                       onClick={() => setSubtitlesFontSize(sz)}
                       className={`flex-1 py-1 rounded-lg text-[11px] font-bold capitalize transition-colors ${
                         subtitleSize === sz
-                          ? "bg-zinc-700 text-white"
+                          ? "bg-white text-black"
                           : "bg-zinc-800 text-zinc-400 hover:text-white"
                       }`}
                     >
@@ -1406,7 +1406,7 @@ export function InAppVideoPlayer({
                     setShowSubtitleMenu(false);
                     triggerQualityToast("Native Controls enabled (click CC on video)");
                   }}
-                  className="text-[10px] text-red-400 hover:text-red-300 font-bold flex items-center gap-1 cursor-pointer"
+                  className="text-[10px] text-white hover:text-zinc-200 underline underline-offset-2 font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Tv className="w-3 h-3" />
                   <span>Use Native CC</span>
@@ -1423,7 +1423,7 @@ export function InAppVideoPlayer({
             >
               <div className="flex items-center justify-between pb-1.5 border-b border-zinc-800">
                 <span className="text-xs font-bold flex items-center gap-1.5 text-white">
-                  <Sliders className="w-4 h-4 text-purple-400" />
+                  <Sliders className="w-4 h-4 text-white" />
                   <span>Playback Quality</span>
                 </span>
                 <button
@@ -1448,19 +1448,19 @@ export function InAppVideoPlayer({
                       onClick={() => changeQuality(q)}
                       className={`w-full px-2.5 py-1.5 rounded-xl text-left text-xs transition-all flex items-center justify-between cursor-pointer ${
                         isSelected
-                          ? "bg-purple-600/25 text-purple-300 font-bold border border-purple-500/40"
+                          ? "bg-white/15 text-white font-bold border border-white/30"
                           : "hover:bg-white/10 text-zinc-300 hover:text-white"
                       }`}
                     >
                       <div className="flex items-center gap-1.5">
                         <span>{meta.label}</span>
                         {meta.badge && (
-                          <span className="text-[9px] font-black tracking-wider px-1 py-0.2 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30">
+                          <span className="text-[9px] font-black tracking-wider px-1 py-0.2 rounded bg-white/15 text-white border border-white/25">
                             {meta.badge}
                           </span>
                         )}
                       </div>
-                      {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-purple-400" />}
+                      {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-white" />}
                     </button>
                   );
                 })}
@@ -1475,7 +1475,7 @@ export function InAppVideoPlayer({
                     setShowQualityMenu(false);
                     triggerQualityToast("Native Controls enabled (click Gear on video)");
                   }}
-                  className="text-[10px] text-purple-400 hover:text-purple-300 font-bold flex items-center gap-1 cursor-pointer shrink-0 ml-1"
+                  className="text-[10px] text-white hover:text-zinc-200 underline underline-offset-2 font-bold flex items-center gap-1 cursor-pointer shrink-0 ml-1"
                 >
                   <Tv className="w-3 h-3" />
                   <span>Official Gear</span>
@@ -1489,7 +1489,7 @@ export function InAppVideoPlayer({
             {/* Timestamp Header */}
             <div className="flex items-center justify-between text-[11px] text-zinc-400 font-mono">
               <div className="flex items-center gap-1.5 font-semibold text-zinc-200">
-                <Clock className="w-3.5 h-3.5 text-red-500" />
+                <Clock className="w-3.5 h-3.5 text-white" />
                 <span>{formatVideoTime(displayCurrentTime)}</span>
                 <span className="text-zinc-600">/</span>
                 <span>{duration > 0 ? formatVideoTime(duration) : isLiveOrRecorded ? "Recorded Lecture" : "--:--"}</span>
@@ -1497,11 +1497,11 @@ export function InAppVideoPlayer({
 
               {duration > 0 ? (
                 <div className="text-[11px] text-zinc-400 font-sans">
-                  ⏱️ <strong className="text-zinc-200">{formatVideoTime(remainingAtSpeed)}</strong> left
+                  <strong className="text-zinc-200">{formatVideoTime(remainingAtSpeed)}</strong> left
                   {playbackSpeed !== 1 && (
                     <span
                       className={`font-bold ml-1 ${
-                        playbackSpeed > 2 ? "text-amber-400" : "text-purple-400"
+                        playbackSpeed > 2 ? "text-white" : "text-zinc-300"
                       }`}
                     >
                       ({playbackSpeed}x)
@@ -1512,7 +1512,7 @@ export function InAppVideoPlayer({
                 isLiveOrRecorded && (
                   <button
                     onClick={handleForcePlayRecorded}
-                    className="text-[10px] text-red-400 hover:text-red-300 font-bold flex items-center gap-1 cursor-pointer"
+                    className="text-[10px] text-white hover:text-zinc-200 font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <RefreshCw className="w-3 h-3" />
                     <span>Sync as Recorded</span>
@@ -1556,7 +1556,7 @@ export function InAppVideoPlayer({
                 {/* 1. Loaded Buffer Bar */}
                 {bufferPercent > 0 && (
                   <div
-                    className="absolute top-0 bottom-0 left-0 bg-zinc-600/60 rounded-full transition-all duration-300"
+                    className="absolute top-0 bottom-0 left-0 bg-white/30 rounded-full transition-all duration-300"
                     style={{ width: `${bufferPercent}%` }}
                   />
                 )}
@@ -1564,26 +1564,26 @@ export function InAppVideoPlayer({
                 {/* 2. Hover Ghost Bar */}
                 {isHoveringBar && hoverX !== null && progressBarRef.current && (
                   <div
-                    className="absolute top-0 bottom-0 left-0 bg-white/20 rounded-full"
+                    className="absolute top-0 bottom-0 left-0 bg-white/25 rounded-full"
                     style={{
                       width: `${Math.min(100, Math.max(0, (hoverX / progressBarRef.current.clientWidth) * 100))}%`,
                     }}
                   />
                 )}
 
-                {/* 3. SOLID RED VIEWED PART (100% solid YouTube Red #EF4444) */}
+                {/* 3. Crisp Monochrome Active Fill */}
                 <div
-                  className={`h-full bg-red-600 rounded-full shadow-sm ${
+                  className={`h-full bg-white rounded-full shadow-sm ${
                     isScrubbing ? "transition-none" : "transition-[width] duration-75 ease-linear"
                   }`}
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
 
-              {/* 4. Scrubber Thumb Circle (expands and centers exactly like YouTube) */}
+              {/* 4. Scrubber Thumb Circle */}
               {(duration > 0 || isLiveOrRecorded) && (
                 <div
-                  className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 rounded-full bg-red-600 ring-2 ring-white shadow-lg pointer-events-none transition-transform duration-100 ${
+                  className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 rounded-full bg-white ring-2 ring-black/60 shadow-lg pointer-events-none transition-transform duration-100 ${
                     isHoveringBar || isScrubbing ? "w-3.5 h-3.5 scale-125" : "w-3 h-3 scale-100"
                   }`}
                   style={{ left: `${progressPercent}%` }}
@@ -1632,7 +1632,7 @@ export function InAppVideoPlayer({
                   title={isMuted ? "Unmute (M)" : "Mute (M)"}
                 >
                   {isMuted || volume === 0 ? (
-                    <VolumeX className="w-3.5 h-3.5 text-red-400" />
+                    <VolumeX className="w-3.5 h-3.5 text-zinc-400" />
                   ) : volume < 50 ? (
                     <Volume1 className="w-3.5 h-3.5" />
                   ) : (
@@ -1641,7 +1641,7 @@ export function InAppVideoPlayer({
                 </button>
 
                 {showVolumeSlider && (
-                  <div className="flex items-center pl-1.5 pr-2 py-1 bg-zinc-850 rounded-xl animate-in fade-in slide-in-from-left-2 duration-150">
+                  <div className="flex items-center pl-1.5 pr-2 py-1 bg-zinc-900/90 border border-white/10 rounded-xl animate-in fade-in slide-in-from-left-2 duration-150">
                     <input
                       type="range"
                       min={0}
@@ -1665,7 +1665,7 @@ export function InAppVideoPlayer({
                   }}
                   className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
                     subtitlesEnabled
-                      ? "bg-red-600 text-white shadow-sm ring-1 ring-red-400"
+                      ? "bg-white text-black shadow-sm ring-1 ring-white/50"
                       : "bg-white/10 hover:bg-white/20 border border-white/10 text-zinc-300 hover:text-white"
                   }`}
                   title="Subtitle / Caption Controls (C)"
@@ -1684,14 +1684,14 @@ export function InAppVideoPlayer({
                   }}
                   className={`h-8 px-2 rounded-xl flex items-center gap-1.5 transition-all cursor-pointer text-xs font-bold backdrop-blur-md ${
                     showQualityMenu
-                      ? "bg-purple-600 text-white shadow-sm ring-1 ring-purple-400"
+                      ? "bg-white text-black shadow-sm ring-1 ring-white/50"
                       : playbackQuality !== "auto" && playbackQuality !== "default"
-                      ? "bg-purple-900/40 border border-purple-500/40 text-purple-300 hover:text-white"
+                      ? "bg-white/20 border border-white/30 text-white hover:bg-white/25"
                       : "bg-white/10 hover:bg-white/20 border border-white/10 text-zinc-300 hover:text-white"
                   }`}
                   title="Video Quality (1080p, 720p, 480p, 360p, Auto...)"
                 >
-                  <Sliders className="w-3.5 h-3.5 text-purple-400" />
+                  <Sliders className={`w-3.5 h-3.5 ${showQualityMenu ? "text-black" : "text-white"}`} />
                   <span className="text-[10px] uppercase font-mono tracking-wider">
                     {QUALITY_MAP[playbackQuality]?.shortLabel || "Auto"}
                   </span>
@@ -1702,7 +1702,7 @@ export function InAppVideoPlayer({
             {/* Speed Controller: Supports speeds up to 4.0x */}
             <div className="relative flex items-center gap-1 bg-zinc-950 border border-zinc-800/80 px-1 py-0.5 rounded-xl">
               <span className="text-[10px] font-bold text-zinc-400 px-1 uppercase tracking-wider flex items-center gap-1">
-                <Gauge className={`w-3 h-3 ${playbackSpeed > 2 ? "text-amber-400" : "text-purple-400"}`} />
+                <Gauge className={`w-3 h-3 ${playbackSpeed > 2 ? "text-white" : "text-zinc-300"}`} />
                 <span>Speed</span>
               </span>
 
@@ -1718,8 +1718,8 @@ export function InAppVideoPlayer({
                       className={`px-1.5 py-0.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer shrink-0 ${
                         isActive
                           ? isUltra
-                            ? "bg-amber-500 text-black shadow-sm font-black"
-                            : "bg-purple-600 text-white shadow-sm"
+                            ? "bg-white text-black shadow-sm font-black"
+                            : "bg-white text-black shadow-sm"
                           : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
                       }`}
                       title={isUltra ? `${rate}x Ultra Acceleration` : `${rate}x`}
@@ -1739,12 +1739,12 @@ export function InAppVideoPlayer({
                   step={0.25}
                   value={playbackSpeed}
                   onChange={(e) => changeSpeed(Number(e.target.value))}
-                  className="w-16 h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-purple-500"
+                  className="w-16 h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-white"
                   title={`Speed: ${playbackSpeed}x (Up to 4.0x)`}
                 />
                 <span
                   className={`text-[10px] font-mono font-bold w-7 text-right ${
-                    playbackSpeed > 2 ? "text-amber-400" : "text-purple-400"
+                    playbackSpeed > 2 ? "text-white" : "text-zinc-300"
                   }`}
                 >
                   {playbackSpeed}x

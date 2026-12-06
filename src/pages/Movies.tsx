@@ -53,8 +53,8 @@ function PosterGrid({ movies, onSelect }: { movies: Movie[]; onSelect: (m: Movie
                   <Clapperboard className="w-8 h-8" />
                 </div>
               )}
-              <div className="absolute inset-x-0 bottom-0 p-1.5 flex items-center gap-1 bg-gradient-to-t from-black/70 to-transparent">
-                <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+              <div className="absolute inset-x-0 bottom-0 p-1.5 flex items-center gap-1 bg-gradient-to-t from-black/75 to-transparent">
+                <Star className="w-3 h-3 text-white fill-white" />
                 <span className="text-[11px] font-semibold text-white">{m.vote_average?.toFixed(1) ?? "—"}</span>
               </div>
             </div>
@@ -165,7 +165,7 @@ function MovieModal({ id, fallback, onClose }: { id: number; fallback?: Movie; o
               )}
               <div className="flex flex-wrap items-center gap-3 text-[13px]" style={{ color: "var(--muted)" }}>
                 <span className="flex items-center gap-1 font-semibold" style={{ color: "var(--ink)" }}>
-                  <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                  <Star className="w-3.5 h-3.5 text-[var(--ink)] fill-[var(--ink)]" />
                   {shown.vote_average?.toFixed(1)}
                 </span>
                 <span>{shown.release_date?.slice(0, 4)}</span>
@@ -284,12 +284,12 @@ export function Movies() {
           if (data && data.length > 0) {
             setFavorites(data as FavoriteMovie[]);
           } else {
-            setFavorites(DEFAULT_FAVORITE_MOVIES);
+            setFavorites([]);
           }
           setFavLoading(false);
         },
         () => {
-          setFavorites(DEFAULT_FAVORITE_MOVIES);
+          setFavorites([]);
           setFavLoading(false);
         }
       );

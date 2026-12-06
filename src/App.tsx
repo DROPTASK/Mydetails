@@ -27,6 +27,7 @@ const SonicGame = lazy(() => import("./pages/games/SonicGame").then((m) => ({ de
 const PythonInterpreter = lazy(() => import("./pages/PythonInterpreter").then((m) => ({ default: m.PythonInterpreter })));
 const Projects = lazy(() => import("./pages/Projects").then((m) => ({ default: m.Projects })));
 const StrategyBuilder = lazy(() => import("./pages/StrategyBuilder").then((m) => ({ default: m.StrategyBuilder })));
+const CsProject = lazy(() => import("./pages/CsProject").then((m) => ({ default: m.CsProject })));
 
 function getHostname() {
   try {
@@ -77,6 +78,16 @@ function AppRoutes() {
 
   return (
     <Routes>
+      {/* Standalone Class 12 CS Library Management System page with no extra shell buttons */}
+      <Route
+        path="cs"
+        element={
+          <Suspense fallback={<RouteFallback />}>
+            <CsProject />
+          </Suspense>
+        }
+      />
+
       {/* Short links resolve outside the app shell (no header/dock/music/animations)
           so the redirect fires the instant the destination URL is known. */}
       <Route path=":slug" element={<ShortLinkResolver />} />

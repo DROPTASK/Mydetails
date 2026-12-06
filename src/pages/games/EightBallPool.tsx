@@ -57,7 +57,7 @@ export function EightBallPool() {
               <h1 className="text-xl sm:text-2xl font-black text-[var(--ink)] tracking-tight">
                 8-Ball Pool
               </h1>
-              <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)]">
                 HTML5 Canvas
               </span>
             </div>
@@ -151,7 +151,7 @@ export function EightBallPool() {
 
             <div className="surface p-4 rounded-2xl border border-[var(--hairline)] space-y-1.5">
               <div className="flex items-center gap-2 font-bold text-[var(--ink)]">
-                <Bot className="w-4 h-4 text-emerald-500" />
+                <Bot className="w-4 h-4 text-[var(--ink)]" />
                 <span>Game Modes</span>
               </div>
               <p className="text-[var(--muted)] leading-relaxed">
@@ -161,7 +161,7 @@ export function EightBallPool() {
 
             <div className="surface p-4 rounded-2xl border border-[var(--hairline)] space-y-1.5">
               <div className="flex items-center gap-2 font-bold text-[var(--ink)]">
-                <Trophy className="w-4 h-4 text-amber-500" />
+                <Trophy className="w-4 h-4 text-[var(--ink)]" />
                 <span>Winning Rules</span>
               </div>
               <p className="text-[var(--muted)] leading-relaxed">
@@ -184,7 +184,7 @@ export function EightBallPool() {
 
         <div className="surface-elevated p-3.5 rounded-2xl border border-[var(--hairline)] text-center space-y-1">
           <div className="text-xs font-bold text-[var(--ink)] flex items-center justify-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-emerald-500" />
+            <Users className="w-3.5 h-3.5 text-[var(--ink)]" />
             <span>Local 2-Player</span>
           </div>
           <div className="text-[11px] text-[var(--muted)]">Pass &amp; play with friends</div>
@@ -192,7 +192,7 @@ export function EightBallPool() {
 
         <div className="surface-elevated p-3.5 rounded-2xl border border-[var(--hairline)] text-center space-y-1">
           <div className="text-xs font-bold text-[var(--ink)] flex items-center justify-center gap-1.5">
-            <CircleDot className="w-3.5 h-3.5 text-amber-500" />
+            <CircleDot className="w-3.5 h-3.5 text-[var(--ink)]" />
             <span>Spin &amp; English</span>
           </div>
           <div className="text-[11px] text-[var(--muted)]">Top, back &amp; side spin</div>
@@ -200,7 +200,7 @@ export function EightBallPool() {
 
         <div className="surface-elevated p-3.5 rounded-2xl border border-[var(--hairline)] text-center space-y-1">
           <div className="text-xs font-bold text-[var(--ink)] flex items-center justify-center gap-1.5">
-            <Volume2 className="w-3.5 h-3.5 text-purple-500" />
+            <Volume2 className="w-3.5 h-3.5 text-[var(--ink)]" />
             <span>Billiard Audio</span>
           </div>
           <div className="text-[11px] text-[var(--muted)]">Realistic ball collision sfx</div>

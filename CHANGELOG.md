@@ -100,8 +100,29 @@ All notable changes to the 12th Strategy Builder app are documented in this file
   3. The homepage toggle is set to `On Home` (`show_on_home !== false`).
 - **Interactive Feedback**: In the Admin Socials tab, unconfigured social links display "Not Set" and prompt the user with a helpful toast message to enter a URL before toggling homepage visibility.
 
+### Feature 12: Complete Removal of Static Dummy Content
+- **Emptied Static Assets (`DEFAULT_PORTFOLIO_ASSETS`)**: Cleared all hardcoded dummy fallback items (fake apps like AnonRoom, JeeFlow, fake photos with stock Unsplash photos, fake interests, fake links, and fake games) from `DEFAULT_PORTFOLIO_ASSETS`.
+- **Emptied Static Movies (`DEFAULT_FAVORITE_MOVIES`)**: Cleared hardcoded dummy movies from `DEFAULT_FAVORITE_MOVIES` and updated `Movies.tsx` to display a clean empty state until the admin adds real movies.
+- **Dynamic Homepage Spotlight (`Home.tsx`)**: Removed hardcoded fallback project cards (`anonroom` / `jeeflow`) so the "Featured Projects" section only renders if the user has actually created and published projects in the database.
+- **Cleaned Storage Filters (`portfolioStorage.ts`)**: Added `STATIC_DUMMY_IDS` and `isStaticDummyAsset` to filter out any residual static dummy IDs cached in browser storage so old placeholders cannot reappear.
+- **Form Initializers Cleaned (`Admin.tsx`)**: Cleared pre-filled static URLs and titles from the "Add Content" form in the Admin panel.
+- **Neutral Bio Defaults**: Updated bio fallbacks to remove outdated static text such as "Building AnonRoom & JeeFlow" or "Arjuna JEE 2.0".
+
+### Feature 13: Professional Black & White Monochrome UI & `src.zip` Source Export
+- **Global Monochrome Design System (`index.css`, `index.html`)**:
+  - Replaced the warm cream/terracotta and indigo palettes with a crisp architectural **Black & White monochrome** palette across both Light (`#fafafa` background / `#09090b` ink / zinc hairlines) and Dark (`#050505` background / `#ffffff` ink) themes.
+  - Added semantic `--accent-ink` (`#ffffff` in light mode, `#09090b` in dark mode) paired on every `bg-[var(--accent)]` action button, active pill, and tab to guarantee high contrast in both light and dark modes.
+- **Full-App Component & Page Monochrome Conversion**:
+  - Updated navigation/chrome (`Layout.tsx`, `CommandPalette.tsx`, `MusicIsland.tsx`, `ProfileSwap.tsx`, `ThemeToggle.tsx`), core pages (`Home.tsx`, `About.tsx`, `Apps.tsx`, `AssetList.tsx`, `Movies.tsx`, `Projects.tsx`, `Chat.tsx`, `Admin.tsx`, `Shortener.tsx`, `MiscellaneousLinks.tsx`, `ShortLinkResolver.tsx`), and Python syntax highlighting (`PythonInterpreter.tsx`, `pythonSyntax.ts`) to clean B&W grayscale contrast levels.
+  - Updated **12th Strategy Builder** (`StrategyBuilder.tsx`, `strategyData.ts`, `InAppVideoPlayer.tsx`) including metrics cards, subject/unit/difficulty badges, attendance calendar states (solid dot / hollow ring / dashed borders), backlog & auto-shift flows, glassmorphic lecture player, and all modals.
+  - Updated **Games & Live Chat** (`Bollywood.tsx`, `BollywoodCreateRoom.tsx`, `BollywoodRoom.tsx`, `EightBallPool.tsx`, `SonicGame.tsx`, `TicTacToe.tsx`, `LiveStreamChat.tsx`, `MovieResultModal.tsx`, `PlayerBadge.tsx`, `WordBoard.tsx`) and platform chrome (`platformThemes.tsx`, `authOtp.ts`) to monochrome styling while preserving authentic social platform logos.
+- **Class 12th App `src.zip` Download**:
+  - Generated `/public/class-12th-src.zip` packaging the complete finalized `/src` directory.
+  - Added 1-click **"src.zip"** and **"Download Source (.zip)"** download actions (`href="/class-12th-src.zip" download="class-12th-src.zip"`) in the Strategy Builder header toolbar and Strategy Settings modal.
+
 ### Assumptions & Notes
 - YouTube embeds in modern browsers inherit user authentication and Premium status via active Google sessions in the browser. The in-app Google sign-in records the user's YouTube identity and active session.
 - Pre-shift snapshot is held in React state during the active session for instantaneous Undo; plans are simultaneously persisted to `localStorage`.
 - Available video resolutions depend on the source video uploaded to YouTube and adaptive streaming bandwidth conditions.
+
 

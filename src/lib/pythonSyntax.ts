@@ -43,11 +43,11 @@ export function highlightPythonCode(rawCode: string): string {
         const rest = line.slice(closeIdx + 3);
         inDocstring = false;
         return (
-          `<span class="text-emerald-400 font-medium">${escapeHtml(docPart)}</span>` +
+          `<span class="text-zinc-300 font-medium">${escapeHtml(docPart)}</span>` +
           tokenizePythonLine(rest)
         );
       } else {
-        return `<span class="text-emerald-400 font-medium">${escapeHtml(line)}</span>`;
+        return `<span class="text-zinc-300 font-medium">${escapeHtml(line)}</span>`;
       }
     }
 
@@ -77,7 +77,7 @@ export function highlightPythonCode(rawCode: string): string {
         const after = line.slice(docIdx + 3 + closeIdx + 3);
         return (
           tokenizePythonLine(before) +
-          `<span class="text-emerald-400 font-medium">${escapeHtml(docText)}</span>` +
+          `<span class="text-zinc-300 font-medium">${escapeHtml(docText)}</span>` +
           tokenizePythonLine(after)
         );
       } else {
@@ -87,7 +87,7 @@ export function highlightPythonCode(rawCode: string): string {
         inDocstring = docMarker;
         return (
           tokenizePythonLine(before) +
-          `<span class="text-emerald-400 font-medium">${escapeHtml(docText)}</span>`
+          `<span class="text-zinc-300 font-medium">${escapeHtml(docText)}</span>`
         );
       }
     }
@@ -147,7 +147,7 @@ function tokenizePythonLine(line: string): string {
       }
 
       const strText = line.slice(i, j);
-      result += `<span class="text-emerald-400 font-medium">${escapeHtml(strText)}</span>`;
+      result += `<span class="text-zinc-300 font-medium">${escapeHtml(strText)}</span>`;
       i = j;
       continue;
     }
@@ -156,7 +156,7 @@ function tokenizePythonLine(line: string): string {
     if (char === "@" && /[a-zA-Z_]/.test(line[i + 1] || "")) {
       let j = i + 1;
       while (j < len && /[a-zA-Z0-9_.]/.test(line[j])) j++;
-      result += `<span class="text-rose-400 font-semibold">${escapeHtml(line.slice(i, j))}</span>`;
+      result += `<span class="text-zinc-200 font-semibold">${escapeHtml(line.slice(i, j))}</span>`;
       i = j;
       continue;
     }
@@ -178,19 +178,19 @@ function tokenizePythonLine(line: string): string {
       const isClass = beforeWord.endsWith("class");
 
       if (isDef) {
-        result += `<span class="text-sky-400 font-bold">${escapeHtml(word)}</span>`;
+        result += `<span class="text-white font-bold underline decoration-zinc-600 underline-offset-2">${escapeHtml(word)}</span>`;
       } else if (isClass) {
-        result += `<span class="text-teal-300 font-bold">${escapeHtml(word)}</span>`;
+        result += `<span class="text-white font-bold">${escapeHtml(word)}</span>`;
       } else if (KEYWORDS.has(word)) {
-        result += `<span class="text-purple-400 font-bold">${escapeHtml(word)}</span>`;
+        result += `<span class="text-white font-bold">${escapeHtml(word)}</span>`;
       } else if (CONSTANTS.has(word)) {
-        result += `<span class="text-amber-400 font-semibold">${escapeHtml(word)}</span>`;
+        result += `<span class="text-zinc-200 font-semibold">${escapeHtml(word)}</span>`;
       } else if (word === "self" || word === "cls") {
-        result += `<span class="text-orange-400 italic">${escapeHtml(word)}</span>`;
+        result += `<span class="text-zinc-300 italic">${escapeHtml(word)}</span>`;
       } else if (BUILTINS.has(word)) {
-        result += `<span class="text-yellow-300 font-medium">${escapeHtml(word)}</span>`;
+        result += `<span class="text-zinc-200 font-medium">${escapeHtml(word)}</span>`;
       } else if (isCall) {
-        result += `<span class="text-blue-300">${escapeHtml(word)}</span>`;
+        result += `<span class="text-zinc-100 font-medium">${escapeHtml(word)}</span>`;
       } else {
         result += `<span class="text-zinc-100">${escapeHtml(word)}</span>`;
       }
@@ -208,21 +208,21 @@ function tokenizePythonLine(line: string): string {
         }
         j++;
       }
-      result += `<span class="text-cyan-300">${escapeHtml(line.slice(i, j))}</span>`;
+      result += `<span class="text-zinc-300 font-semibold">${escapeHtml(line.slice(i, j))}</span>`;
       i = j;
       continue;
     }
 
     // 6. Operators & Punctuation
     if (/[=+\-*/%&|^~<>!:,;.]/.test(char)) {
-      result += `<span class="text-pink-400 font-mono">${escapeHtml(char)}</span>`;
+      result += `<span class="text-zinc-400 font-mono">${escapeHtml(char)}</span>`;
       i++;
       continue;
     }
 
     // 7. Brackets
     if (/[(){}[\]]/.test(char)) {
-      result += `<span class="text-amber-200">${escapeHtml(char)}</span>`;
+      result += `<span class="text-zinc-400">${escapeHtml(char)}</span>`;
       i++;
       continue;
     }

@@ -56,19 +56,19 @@ function formatBytes(bytes?: number): string {
 function getFileIcon(name: string, mime?: string | null) {
   const ext = name.split(".").pop()?.toLowerCase();
   if (["png", "jpg", "jpeg", "svg", "webp", "gif"].includes(ext || "")) {
-    return <FileImage className="w-5 h-5 text-amber-500" />;
+    return <FileImage className="w-5 h-5 text-[var(--ink)]" />;
   }
   if (["py"].includes(ext || "")) {
-    return <FileCode2 className="w-5 h-5 text-emerald-500" />;
+    return <FileCode2 className="w-5 h-5 text-[var(--ink)]" />;
   }
   if (["js", "ts", "tsx", "jsx", "html", "css"].includes(ext || "")) {
-    return <FileCode2 className="w-5 h-5 text-blue-500" />;
+    return <FileCode2 className="w-5 h-5 text-[var(--ink)]" />;
   }
   if (["json", "sql", "sh", "yaml", "yml"].includes(ext || "")) {
-    return <FileSpreadsheet className="w-5 h-5 text-purple-500" />;
+    return <FileSpreadsheet className="w-5 h-5 text-[var(--muted)]" />;
   }
   if (["md", "txt"].includes(ext || "")) {
-    return <FileText className="w-5 h-5 text-[var(--accent)]" />;
+    return <FileText className="w-5 h-5 text-[var(--ink)]" />;
   }
   return <File className="w-5 h-5 text-[var(--muted)]" />;
 }
@@ -322,7 +322,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
         {/* Admin Controls / Unlock */}
         <div className="flex items-center gap-2">
           {isAdmin ? (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-bold border border-amber-500/20">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold border border-[var(--accent)]">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Admin Mode (Authoring Enabled)</span>
             </div>
@@ -331,7 +331,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
               onClick={() => setShowAdminUnlock((p) => !p)}
               className="btn btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"
             >
-              <Lock className="w-3.5 h-3.5 text-amber-500" />
+              <Lock className="w-3.5 h-3.5 text-[var(--ink)]" />
               <span>Admin Login</span>
             </button>
           )}
@@ -351,7 +351,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
       {showAdminUnlock && !isAdmin && (
         <form
           onSubmit={handleUnlockAdmin}
-          className="p-3.5 surface-elevated rounded-2xl border border-amber-500/30 flex flex-col sm:flex-row items-center gap-2"
+          className="p-3.5 surface-elevated rounded-2xl border border-[var(--hairline-strong)] flex flex-col sm:flex-row items-center gap-2"
         >
           <span className="text-xs font-bold text-[var(--ink)]">Admin Authorization:</span>
           <input
@@ -371,7 +371,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
           >
             Cancel
           </button>
-          {unlockError && <span className="text-xs text-rose-500 font-semibold">{unlockError}</span>}
+          {unlockError && <span className="text-xs text-[var(--ink)] font-semibold">{unlockError}</span>}
         </form>
       )}
 
@@ -427,7 +427,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
                 className="btn btn-secondary text-xs px-3 py-1.5 rounded-xl font-bold flex items-center gap-1"
                 title="Create Folder"
               >
-                <FolderPlus className="w-3.5 h-3.5 text-amber-500" />
+                <FolderPlus className="w-3.5 h-3.5 text-[var(--ink)]" />
                 <span className="hidden sm:inline">New Folder</span>
               </button>
 
@@ -436,7 +436,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
                 className="btn btn-secondary text-xs px-3 py-1.5 rounded-xl font-bold flex items-center gap-1"
                 title="Create File"
               >
-                <Plus className="w-3.5 h-3.5 text-emerald-500" />
+                <Plus className="w-3.5 h-3.5 text-[var(--ink)]" />
                 <span className="hidden sm:inline">New File</span>
               </button>
 
@@ -499,11 +499,11 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
                   {/* Left: Icon & Name */}
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     {isFolder ? (
-                      <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
-                        <Folder className="w-5 h-5 fill-current" />
+                      <div className="w-9 h-9 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center shrink-0">
+                        <Folder className="w-5 h-5" />
                       </div>
                     ) : (
-                      <div className="w-9 h-9 rounded-xl bg-[var(--surface-2)] flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] flex items-center justify-center shrink-0">
                         {getFileIcon(node.name, node.mime_type)}
                       </div>
                     )}
@@ -534,7 +534,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
                     ) && (
                       <button
                         onClick={() => handleRunInPython(node)}
-                        className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 shadow-xs transition-all hover:scale-105 active:scale-95"
+                        className="btn bg-[var(--accent)] text-[var(--accent-ink)] hover:opacity-90 text-xs px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 shadow-xs transition-all hover:scale-105 active:scale-95"
                         title="Run in Python Interpreter"
                       >
                         <Play className="w-3 h-3 fill-current" />
@@ -555,7 +555,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
                     {isAdmin && (
                       <button
                         onClick={(e) => handleDeleteNode(node, e)}
-                        className="icon-btn text-rose-500 hover:bg-rose-500/10 rounded-lg"
+                        className="icon-btn text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] rounded-lg"
                         style={{ width: 30, height: 30 }}
                         title="Delete"
                       >
@@ -607,7 +607,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
                   ) && (
                     <button
                       onClick={() => handleRunInPython(selectedFile)}
-                      className="btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 shadow-sm transition-all hover:scale-105 active:scale-95"
+                      className="btn bg-[var(--accent)] text-[var(--accent-ink)] hover:opacity-90 text-xs px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 shadow-sm transition-all hover:scale-105 active:scale-95"
                       title="Run in Python Interpreter"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
@@ -640,7 +640,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
                     className="btn btn-secondary text-xs px-2.5 py-1 rounded-lg font-medium flex items-center gap-1"
                     title="Copy content"
                   >
-                    {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                    {copied ? <Check className="w-3 h-3 text-[var(--ink)]" /> : <Copy className="w-3 h-3" />}
                     <span>{copied ? "Copied" : "Copy"}</span>
                   </button>
 
@@ -661,7 +661,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
                         setIsEditingFile(false);
                         handleDeleteNode(fileToDel);
                       }}
-                      className="btn bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 text-xs px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 border border-rose-500/20"
+                      className="btn btn-secondary text-xs px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 border border-[var(--hairline)]"
                       title="Delete file"
                     >
                       <Trash2 className="w-3 h-3" />
@@ -716,7 +716,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="surface-elevated rounded-3xl p-6 max-w-sm w-full border border-[var(--hairline)] shadow-xl space-y-4">
             <h3 className="font-bold text-base text-[var(--ink)] flex items-center gap-2">
-              <FolderPlus className="w-5 h-5 text-amber-500" />
+              <FolderPlus className="w-5 h-5 text-[var(--ink)]" />
               <span>Create New Folder</span>
             </h3>
             <p className="text-xs text-[var(--muted)]">
@@ -753,7 +753,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="surface-elevated rounded-3xl p-6 max-w-lg w-full border border-[var(--hairline)] shadow-xl space-y-4">
             <h3 className="font-bold text-base text-[var(--ink)] flex items-center gap-2">
-              <FileCode2 className="w-5 h-5 text-emerald-500" />
+              <FileCode2 className="w-5 h-5 text-[var(--ink)]" />
               <span>Create New File</span>
             </h3>
             <p className="text-xs text-[var(--muted)]">
@@ -802,7 +802,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
               exit={{ opacity: 0, scale: 0.95 }}
               className="surface-elevated rounded-3xl p-6 max-w-sm w-full border border-[var(--hairline)] shadow-2xl space-y-4 text-center"
             >
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 mx-auto flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)] text-[var(--ink)] mx-auto flex items-center justify-center">
                 <Trash2 className="w-6 h-6" />
               </div>
               <div className="space-y-1">
@@ -837,7 +837,7 @@ export function Projects({ isAdmin: propIsAdmin }: { isAdmin?: boolean }) {
                     }
                     sfxSuccess();
                   }}
-                  className="btn bg-rose-500 hover:bg-rose-600 text-white flex-1 py-2 rounded-xl text-xs font-bold shadow-xs"
+                  className="btn btn-primary flex-1 py-2 rounded-xl text-xs font-bold shadow-xs"
                 >
                   Delete Now
                 </button>

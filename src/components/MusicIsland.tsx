@@ -98,11 +98,11 @@ export function MusicIsland() {
                   toggle();
                 }}
                 disabled={disabled}
-                className="w-10 h-10 rounded-full bg-[var(--accent)] text-white flex items-center justify-center shadow-sm hover:scale-105 active:scale-95 transition-all"
+                className="w-10 h-10 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center shadow-sm hover:scale-105 active:scale-95 transition-all"
                 aria-label={playing ? "Pause" : "Play"}
               >
                 {loading ? (
-                  <span className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                  <span className="w-4 h-4 rounded-full border-2 border-[var(--accent-ink)] border-t-transparent animate-spin" />
                 ) : playing ? (
                   <Pause className="w-4 h-4" />
                 ) : (

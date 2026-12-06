@@ -35,6 +35,7 @@ export const RESERVED_APP_PATHS = new Set([
   "gallery",
   "links",
   "projects",
+  "cs",
   "python",
   "strategy",
   "strategy-builder",

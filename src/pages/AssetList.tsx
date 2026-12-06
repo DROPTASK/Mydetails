@@ -174,8 +174,8 @@ export function AssetList({
                           <h3 className="font-bold text-base text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
                             {asset.title}
                           </h3>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                            <CheckCircle2 className="w-3 h-3" /> Live & Maintained
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--muted)]">
+                            <CheckCircle2 className="w-3 h-3 text-[var(--ink)]" /> Live & Maintained
                           </span>
                         </div>
                       </div>
@@ -194,7 +194,7 @@ export function AssetList({
                         target={asset.url.startsWith("http") ? "_blank" : undefined}
                         rel="noreferrer"
                         onClick={sfxClick}
-                        className="btn btn-secondary text-xs px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 group-hover:bg-[var(--accent)] group-hover:text-white transition-colors"
+                        className="btn btn-secondary text-xs px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)] transition-colors"
                       >
                         <span>Launch</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />

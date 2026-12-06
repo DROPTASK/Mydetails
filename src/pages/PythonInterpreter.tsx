@@ -1015,11 +1015,11 @@ _gc.collect()
 
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl">🐍</span>
+              <Terminal className="w-5 h-5 text-[var(--ink)]" />
               <h1 className="text-lg sm:text-xl font-black text-[var(--ink)] tracking-tight">
                 Python IDLE
               </h1>
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#306998]/15 text-[#306998] dark:text-[#ffd43b] border border-[#306998]/20">
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)]">
                 Python 3.12 • CPython WASM
               </span>
             </div>
@@ -1035,8 +1035,8 @@ _gc.collect()
               <span className="hidden sm:inline">Starting IDLE...</span>
             </div>
           ) : (
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold border border-emerald-500/20">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] text-xs font-bold border border-[var(--hairline)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
               <span>Interactive Shell Ready</span>
             </div>
           )}
@@ -1054,9 +1054,9 @@ _gc.collect()
             }`}
             title={sidebarOpen ? "Hide File Tree Sidebar" : "Show File Tree Sidebar"}
           >
-            {sidebarOpen ? <ChevronLeft className="w-3.5 h-3.5" /> : <Folder className="w-3.5 h-3.5 text-amber-500" />}
+            {sidebarOpen ? <ChevronLeft className="w-3.5 h-3.5" /> : <Folder className="w-3.5 h-3.5 text-[var(--ink)]" />}
             <span>{sidebarOpen ? "Hide Files" : "Files"}</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/15 text-amber-600 dark:text-amber-400 font-mono">
+            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[var(--surface)] text-[var(--ink)] border border-[var(--hairline)] font-mono">
               {projectFiles.length}
             </span>
           </button>
@@ -1099,12 +1099,12 @@ _gc.collect()
           <button
             onClick={() => executePython(code, activeProgramName)}
             disabled={isRunning}
-            className="btn bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="btn bg-[var(--accent)] text-[var(--accent-ink)] hover:opacity-90 px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
             title="Run Module in Interactive Shell (F5 or ⌘↵)"
           >
             {isRunning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-current" />}
             <span>Run Module</span>
-            <span className="hidden sm:inline-block text-[10px] opacity-80 font-mono px-1 py-0.5 rounded bg-black/20">
+            <span className="hidden sm:inline-block text-[10px] opacity-80 font-mono px-1 py-0.5 rounded bg-[var(--accent-ink)]/15">
               F5
             </span>
           </button>
@@ -1119,7 +1119,7 @@ _gc.collect()
             {/* Sidebar Header */}
             <div className="p-3 border-b border-[var(--hairline)] flex items-center justify-between bg-[var(--surface-2)]/50">
               <div className="flex items-center gap-2">
-                <HardDrive className="w-4 h-4 text-blue-500" />
+                <HardDrive className="w-4 h-4 text-[var(--ink)]" />
                 <h3 className="text-xs font-bold text-[var(--ink)]">Files & Folders</h3>
                 <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[var(--surface-2)] text-[var(--muted)] font-mono">
                   {projectFiles.length}
@@ -1137,7 +1137,7 @@ _gc.collect()
                 </button>
                 <button
                   onClick={() => setShowNewFileModal(true)}
-                  className="icon-btn rounded-lg text-emerald-500 hover:bg-emerald-500/10"
+                  className="icon-btn rounded-lg text-[var(--ink)] hover:bg-[var(--surface-2)]"
                   style={{ width: 26, height: 26 }}
                   title="New File in Projects"
                 >
@@ -1145,7 +1145,7 @@ _gc.collect()
                 </button>
                 <button
                   onClick={() => setShowNewFolderModal(true)}
-                  className="icon-btn rounded-lg text-amber-500 hover:bg-amber-500/10"
+                  className="icon-btn rounded-lg text-[var(--ink)] hover:bg-[var(--surface-2)]"
                   style={{ width: 26, height: 26 }}
                   title="New Folder in Projects"
                 >
@@ -1206,9 +1206,9 @@ _gc.collect()
                               <ChevronRight className="w-3.5 h-3.5 text-[var(--muted)]" />
                             )}
                             {isExpanded ? (
-                              <FolderOpen className="w-4 h-4 text-amber-500 fill-amber-500/20 shrink-0" />
+                              <FolderOpen className="w-4 h-4 text-[var(--ink)] shrink-0" />
                             ) : (
-                              <Folder className="w-4 h-4 text-amber-500 fill-amber-500/20 shrink-0" />
+                              <Folder className="w-4 h-4 text-[var(--ink)] shrink-0" />
                             )}
                             <span className="font-bold truncate text-[11px]">{folder.name}</span>
                           </div>
@@ -1223,7 +1223,7 @@ _gc.collect()
                                 setNewTargetFolder(folder.path);
                                 setShowNewFileModal(true);
                               }}
-                              className="opacity-0 group-hover:opacity-100 hover:text-emerald-500 p-0.5 transition-opacity"
+                              className="opacity-0 group-hover:opacity-100 hover:text-[var(--ink)] p-0.5 transition-opacity"
                               title={`Create file inside ${folder.name}`}
                             >
                               <Plus className="w-3 h-3" />
@@ -1241,7 +1241,6 @@ _gc.collect()
                             ) : (
                               folderChildren.map((file) => {
                                 const isActive = activeProjectNode?.id === file.id;
-                                const isPy = file.name.endsWith(".py") || file.mime_type === "text/x-python";
 
                                 return (
                                   <div
@@ -1254,11 +1253,7 @@ _gc.collect()
                                     }`}
                                   >
                                     <div className="flex items-center gap-1.5 min-w-0">
-                                      <FileCode
-                                        className={`w-3.5 h-3.5 shrink-0 ${
-                                          isPy ? "text-emerald-500" : "text-blue-400"
-                                        }`}
-                                      />
+                                      <FileCode className="w-3.5 h-3.5 shrink-0 text-[var(--ink)]" />
                                       <span className="truncate text-[11px] font-mono">{file.name}</span>
                                     </div>
 
@@ -1266,7 +1261,7 @@ _gc.collect()
                                     <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
                                       <button
                                         onClick={() => handleRunProjectFileDirectly(file)}
-                                        className="btn bg-emerald-600 hover:bg-emerald-500 text-white p-1 rounded-md text-[10px] font-bold inline-flex items-center gap-1 shadow-2xs transition-transform active:scale-90"
+                                        className="btn bg-[var(--accent)] text-[var(--accent-ink)] hover:opacity-90 p-1 rounded-md text-[10px] font-bold inline-flex items-center gap-1 shadow-2xs transition-transform active:scale-90"
                                         title={`Run ${file.name} in Python Interactive Shell`}
                                       >
                                         <Play className="w-2.5 h-2.5 fill-current" />
@@ -1288,7 +1283,6 @@ _gc.collect()
                     .filter((n) => n.type === "file" && (n.parent_path === "/" || !n.parent_path))
                     .map((file) => {
                       const isActive = activeProjectNode?.id === file.id;
-                      const isPy = file.name.endsWith(".py") || file.mime_type === "text/x-python";
 
                       return (
                         <div
@@ -1301,18 +1295,14 @@ _gc.collect()
                           }`}
                         >
                           <div className="flex items-center gap-1.5 min-w-0">
-                            <FileCode
-                              className={`w-3.5 h-3.5 shrink-0 ${
-                                isPy ? "text-emerald-500" : "text-blue-400"
-                              }`}
-                            />
+                            <FileCode className="w-3.5 h-3.5 shrink-0 text-[var(--ink)]" />
                             <span className="truncate text-[11px] font-mono">{file.name}</span>
                           </div>
 
                           <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
                             <button
                               onClick={() => handleRunProjectFileDirectly(file)}
-                              className="btn bg-emerald-600 hover:bg-emerald-500 text-white p-1 rounded-md text-[10px] font-bold inline-flex items-center gap-1 shadow-2xs transition-transform active:scale-90"
+                              className="btn bg-[var(--accent)] text-[var(--accent-ink)] hover:opacity-90 p-1 rounded-md text-[10px] font-bold inline-flex items-center gap-1 shadow-2xs transition-transform active:scale-90"
                               title={`Run ${file.name} in Python Interactive Shell`}
                             >
                               <Play className="w-2.5 h-2.5 fill-current" />
@@ -1358,18 +1348,18 @@ _gc.collect()
               {/* Editor Header Toolbar */}
               <div className="px-3.5 py-2 bg-[var(--surface-2)]/70 border-b border-[var(--hairline)] flex items-center justify-between gap-2 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
-                  <FileCode className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <FileCode className="w-4 h-4 text-[var(--ink)] shrink-0" />
                   <span className="text-xs font-mono font-bold text-[var(--ink)] truncate">
                     {activeProgramName}
                   </span>
                   {activeProjectNode && (
-                    <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-blue-500/15 text-blue-600 dark:text-blue-400 font-semibold truncate">
+                    <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-[var(--surface)] text-[var(--ink)] border border-[var(--hairline)] font-semibold truncate">
                       {activeProjectNode.parent_path}
                     </span>
                   )}
                   {savedBadge && (
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-500 font-bold">
-                      Saved ✓
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[var(--accent)] text-[var(--accent-ink)] font-bold">
+                      Saved
                     </span>
                   )}
                 </div>
@@ -1382,7 +1372,7 @@ _gc.collect()
                     style={{ width: 28, height: 28 }}
                     title="Save File (⌘S)"
                   >
-                    <Save className="w-3.5 h-3.5 text-blue-500" />
+                    <Save className="w-3.5 h-3.5 text-[var(--ink)]" />
                   </button>
                   <button
                     onClick={handleCopyCode}
@@ -1390,7 +1380,7 @@ _gc.collect()
                     style={{ width: 28, height: 28 }}
                     title="Copy code"
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? <Check className="w-3.5 h-3.5 text-[var(--ink)]" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                   <button
                     onClick={handleDownloadCode}
@@ -1435,7 +1425,7 @@ _gc.collect()
                     onKeyDown={handleKeyDown}
                     placeholder="# Type or paste Python code here..."
                     spellCheck={false}
-                    className="absolute inset-0 w-full h-full p-3.5 bg-transparent text-transparent caret-white outline-none resize-none leading-relaxed font-mono text-xs sm:text-sm overflow-auto whitespace-pre font-normal selection:bg-[#306998]/50 selection:text-transparent"
+                    className="absolute inset-0 w-full h-full p-3.5 bg-transparent text-transparent caret-white outline-none resize-none leading-relaxed font-mono text-xs sm:text-sm overflow-auto whitespace-pre font-normal selection:bg-white/25 selection:text-transparent"
                     style={{ tabSize: 4 }}
                   />
                 </div>
@@ -1457,7 +1447,7 @@ _gc.collect()
               {/* Shell Header */}
               <div className="px-3.5 py-2 bg-[var(--surface-2)]/70 border-b border-[var(--hairline)] flex items-center justify-between gap-2 shrink-0">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-emerald-500" />
+                  <Terminal className="w-4 h-4 text-[var(--ink)]" />
                   <span className="text-xs font-bold text-[var(--ink)]">
                     Python Interactive Shell
                   </span>
@@ -1466,7 +1456,7 @@ _gc.collect()
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={handleFreeMemory}
-                    className="text-xs text-[var(--muted)] hover:text-emerald-500 transition-colors px-2 py-1 rounded flex items-center gap-1"
+                    className="text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors px-2 py-1 rounded flex items-center gap-1"
                     title="Garbage Collect & Free Unused Python WASM Memory"
                   >
                     <RefreshCw className="w-3 h-3" />
@@ -1509,7 +1499,7 @@ _gc.collect()
                     return (
                       <div key={item.id} className="space-y-1">
                         <div className="flex items-center justify-between text-xs font-bold text-zinc-400 border-b border-zinc-900 pb-1">
-                          <span className="text-[#ffd43b]">
+                          <span className="text-white">
                             &gt;&gt;&gt; ================= RESTART: {item.title} =================
                           </span>
                           {item.timeMs !== undefined && (
@@ -1523,7 +1513,7 @@ _gc.collect()
                           <div className="text-zinc-200 whitespace-pre-wrap pl-1">{item.output}</div>
                         )}
                         {item.error && (
-                          <div className="text-rose-400 whitespace-pre-wrap pl-1">{item.error}</div>
+                          <div className="text-zinc-400 italic whitespace-pre-wrap pl-1">{item.error}</div>
                         )}
                       </div>
                     );
@@ -1533,17 +1523,17 @@ _gc.collect()
                     return (
                       <div key={item.id} className="space-y-1">
                         <div className="flex items-center gap-2 text-zinc-400">
-                          <span className="text-[#ffd43b] font-bold">&gt;&gt;&gt;</span>
+                          <span className="text-white font-bold">&gt;&gt;&gt;</span>
                           <span className="text-zinc-100">{item.cmd}</span>
                           {item.timeMs !== undefined && (
                             <span className="text-[10px] text-zinc-600 ml-auto">{item.timeMs}ms</span>
                           )}
                         </div>
                         {item.output && (
-                          <div className="pl-5 text-emerald-400 whitespace-pre-wrap">{item.output}</div>
+                          <div className="pl-5 text-zinc-200 whitespace-pre-wrap">{item.output}</div>
                         )}
                         {item.error && (
-                          <div className="pl-5 text-rose-400 whitespace-pre-wrap">{item.error}</div>
+                          <div className="pl-5 text-zinc-400 italic whitespace-pre-wrap">{item.error}</div>
                         )}
                       </div>
                     );
@@ -1558,7 +1548,7 @@ _gc.collect()
                 onSubmit={handleReplSubmit}
                 className="p-2.5 bg-zinc-900 border-t border-zinc-800 flex items-center gap-2 shrink-0"
               >
-                <span className="text-[#ffd43b] font-mono font-bold text-sm shrink-0">&gt;&gt;&gt;</span>
+                <span className="text-white font-mono font-bold text-sm shrink-0">&gt;&gt;&gt;</span>
                 <input
                   type="text"
                   value={replInput}
@@ -1571,7 +1561,7 @@ _gc.collect()
                 <button
                   type="submit"
                   disabled={!replInput.trim()}
-                  className="px-2.5 py-1 rounded-md text-xs font-bold bg-[#306998] hover:bg-[#3d83be] text-white disabled:opacity-40 transition-opacity"
+                  className="px-2.5 py-1 rounded-md text-xs font-bold bg-white text-black hover:bg-zinc-200 disabled:opacity-40 transition-opacity"
                 >
                   Enter
                 </button>
@@ -1615,7 +1605,7 @@ _gc.collect()
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-[var(--muted)]">File Name</label>
                 <div className="flex items-center gap-2 surface px-3 py-2 rounded-xl border border-[var(--hairline)]">
-                  <FileCode className="w-4 h-4 text-emerald-500" />
+                  <FileCode className="w-4 h-4 text-[var(--ink)]" />
                   <input
                     type="text"
                     value={newFileName}
@@ -1662,7 +1652,7 @@ _gc.collect()
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-[var(--muted)]">Folder Name</label>
                 <div className="flex items-center gap-2 surface px-3 py-2 rounded-xl border border-[var(--hairline)]">
-                  <FolderPlus className="w-4 h-4 text-amber-500" />
+                  <FolderPlus className="w-4 h-4 text-[var(--ink)]" />
                   <input
                     type="text"
                     value={newFolderName}

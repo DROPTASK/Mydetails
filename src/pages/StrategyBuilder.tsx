@@ -1565,9 +1565,9 @@ export function StrategyBuilder() {
     >
       {/* Toast Notification (Ultra-Glassmorphism Body with frosted blur, subtle gradient border & depth) */}
       {toastMessage && (
-        <div className="fixed top-20 right-4 z-50 max-w-sm sm:max-w-md bg-white/70 dark:bg-zinc-900/75 backdrop-blur-xl border border-white/40 dark:border-white/10 text-[var(--ink)] px-4 py-3 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.18)] ring-1 ring-black/5 dark:ring-white/10 flex items-center gap-3 animate-in fade-in slide-in-from-top-3 duration-300">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500/20 to-pink-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 shadow-inner">
-            <Sparkles className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
+        <div className="fixed top-20 right-4 z-50 max-w-sm sm:max-w-md bg-white/85 dark:bg-zinc-950/90 backdrop-blur-xl border border-[var(--hairline-strong)] text-[var(--ink)] px-4 py-3 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.18)] flex items-center gap-3 animate-in fade-in slide-in-from-top-3 duration-300">
+          <div className="w-8 h-8 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] flex items-center justify-center shrink-0">
+            <Sparkles className="w-4 h-4 text-[var(--ink)]" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold leading-relaxed tracking-normal break-words text-[var(--ink)]">
@@ -1592,11 +1592,11 @@ export function StrategyBuilder() {
               Apps
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="text-[var(--accent)] font-semibold">Strategy Builder (12th)</span>
+            <span className="text-[var(--ink)] font-semibold">Strategy Builder (12th)</span>
           </div>
           <h1 className="text-2xl font-black tracking-tight text-[var(--ink)] flex items-center gap-2.5">
-            <span>🎯 Strategy Builder (12th)</span>
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+            <span>Strategy Builder (12th)</span>
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)]">
               CBSE Class 12 Boards
             </span>
           </h1>
@@ -1609,26 +1609,37 @@ export function StrategyBuilder() {
         <div className="flex items-center gap-2 flex-wrap">
           {/* Subtle Real-time DB Sync Indicator */}
           <div
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
-              dbSyncStatus === "saving"
-                ? "bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400"
-                : "bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400"
-            }`}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-xs font-semibold text-[var(--ink)] transition-all"
             title="Changes automatically sync to cloud database on every action"
           >
             <Cloud className={`w-3.5 h-3.5 ${dbSyncStatus === "saving" ? "animate-pulse" : ""}`} />
             <span>{dbSyncStatus === "saving" ? "Syncing..." : "Saved to Cloud"}</span>
             {easyShortCode && (
-              <span className="font-mono text-[10px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-extrabold ml-0.5">
+              <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-[var(--accent)] text-[var(--accent-ink)] font-extrabold ml-0.5">
                 {easyShortCode}
               </span>
             )}
           </div>
 
+          {/* Direct Class 12th src.zip Download */}
+          <a
+            href="/class-12th-src.zip"
+            download="class-12th-src.zip"
+            onClick={() => {
+              sfxClick();
+              triggerToast("Downloading Class 12th app source (class-12th-src.zip)...");
+            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-elevated border border-[var(--hairline)] hover:border-[var(--ink)] text-xs font-bold text-[var(--ink)] transition-colors cursor-pointer"
+            title="Download complete src folder as ZIP"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>src.zip</span>
+          </a>
+
           {/* Direct Share Button */}
           <button
             onClick={handleOpenEasyShare}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] text-xs font-bold shadow-sm transition-all cursor-pointer"
             title="Open Share link with standardized short code"
           >
             <Share className="w-3.5 h-3.5" />
@@ -1638,42 +1649,42 @@ export function StrategyBuilder() {
           {/* Fullscreen Zen Mode Button */}
           <button
             onClick={togglePlannerFullscreen}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-elevated border border-[var(--hairline)] hover:border-[var(--accent)] text-xs font-semibold text-[var(--ink)] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-elevated border border-[var(--hairline)] hover:border-[var(--ink)] text-xs font-semibold text-[var(--ink)] transition-colors cursor-pointer"
             title={isPlannerFullscreen ? "Exit Fullscreen Focus Mode" : "Fullscreen Focus Mode"}
           >
             {isPlannerFullscreen ? <Minimize className="w-3.5 h-3.5" /> : <Maximize className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">{isPlannerFullscreen ? "Exit Fullscreen" : "Fullscreen"}</span>
           </button>
 
-          {/* Unified Settings Button (hosts Login, AI Prompt Builder, Copy Plan, New Strategy, Reset) */}
+          {/* Unified Settings Button */}
           <button
             onClick={() => {
               sfxClick();
               setShowSettingsModal(true);
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-elevated border border-[var(--hairline)] hover:border-[var(--accent)] text-xs font-bold text-[var(--ink)] transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl surface-elevated border border-[var(--hairline)] hover:border-[var(--ink)] text-xs font-bold text-[var(--ink)] transition-all cursor-pointer"
             title="Open Settings & Strategy Tools"
           >
-            <Settings className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <Settings className="w-3.5 h-3.5 text-[var(--ink)]" />
             <span>Settings</span>
           </button>
         </div>
       </div>
 
-      {/* CORE METRICS DASHBOARD - Explicitly includes Holidays, Self-Leave, School Working Days, and Backlog End Date */}
+      {/* CORE METRICS DASHBOARD */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
         {/* 1. School Working Days */}
         <div className="surface-elevated p-4 rounded-2xl border border-[var(--hairline)] flex flex-col justify-between relative overflow-hidden group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">School Working</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] flex items-center justify-center font-bold border border-[var(--hairline)]">
               <School className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
             <div className="text-2xl font-black text-[var(--ink)] flex items-baseline gap-1.5">
               <span>{metrics.remainingWorkingDaysFromToday}</span>
-              <span className="text-xs font-bold text-amber-600 dark:text-amber-400">Left</span>
+              <span className="text-xs font-bold text-[var(--ink)]">Left</span>
               <span className="text-xs font-normal text-[var(--muted)]">/ {metrics.totalWorkingDays} Total</span>
             </div>
             <div className="text-[11px] text-[var(--muted)] mt-0.5 flex items-center justify-between">
@@ -1687,12 +1698,12 @@ export function StrategyBuilder() {
         <div className="surface-elevated p-4 rounded-2xl border border-[var(--hairline)] flex flex-col justify-between relative overflow-hidden group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">Holidays &amp; Sundays</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] flex items-center justify-center font-bold border border-[var(--hairline)]">
               <Sun className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 flex items-baseline gap-1.5">
+            <div className="text-2xl font-black text-[var(--ink)] flex items-baseline gap-1.5">
               <span>{metrics.remainingHolidaysFromToday}</span>
               <span className="text-xs font-bold">Left</span>
               <span className="text-xs font-normal text-[var(--muted)]">/ {metrics.totalHolidays} Total</span>
@@ -1708,12 +1719,12 @@ export function StrategyBuilder() {
         <div className="surface-elevated p-4 rounded-2xl border border-[var(--hairline)] flex flex-col justify-between relative overflow-hidden group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">Self Leaves (School)</span>
-            <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] flex items-center justify-center font-bold border border-[var(--hairline)]">
               <Bed className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-2xl font-black text-purple-600 dark:text-purple-400 flex items-baseline gap-1.5">
+            <div className="text-2xl font-black text-[var(--ink)] flex items-baseline gap-1.5">
               <span>{metrics.remainingSelfLeavesFromToday}</span>
               <span className="text-xs font-bold">Left</span>
               <span className="text-xs font-normal text-[var(--muted)]">/ {metrics.totalSelfLeaves} Total</span>
@@ -1728,7 +1739,7 @@ export function StrategyBuilder() {
         {/* 4. DYNAMIC BACKLOG & END DATE CALCULATOR */}
         <div className={`p-4 rounded-2xl border flex flex-col justify-between relative overflow-hidden ${
           metrics.hasActiveBacklog
-            ? "bg-rose-500/10 border-rose-500/30"
+            ? "bg-[var(--surface-2)] border-[var(--ink)]"
             : "surface-elevated border-[var(--hairline)]"
         }`}>
           <div className="flex items-center justify-between">
@@ -1736,7 +1747,9 @@ export function StrategyBuilder() {
               Target Finish Date
             </span>
             <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold ${
-              metrics.hasActiveBacklog ? "bg-rose-500/20 text-rose-500" : "bg-blue-500/10 text-blue-500"
+              metrics.hasActiveBacklog
+                ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                : "bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)]"
             }`}>
               <Calendar className="w-4 h-4" />
             </div>
@@ -1748,13 +1761,13 @@ export function StrategyBuilder() {
             </div>
 
             {metrics.hasActiveBacklog ? (
-              <div className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1">
+              <div className="text-[11px] font-semibold text-[var(--ink)] flex items-center gap-1">
                 <AlertTriangle className="w-3 h-3 shrink-0" />
                 <span>+{metrics.backlogDays}d backlog delay (Orig: {formatFriendlyDate(metrics.originalEndDate)})</span>
               </div>
             ) : (
-              <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3 shrink-0" />
+              <div className="text-[11px] font-semibold text-[var(--muted)] flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3 shrink-0 text-[var(--ink)]" />
                 <span>On track! {metrics.remainingDaysFromToday} days left from today</span>
               </div>
             )}
@@ -1762,11 +1775,11 @@ export function StrategyBuilder() {
         </div>
       </div>
 
-      {/* DYNAMIC BACKLOG ALERT BANNER (If backlog is detected) */}
+      {/* DYNAMIC BACKLOG ALERT BANNER */}
       {metrics.hasActiveBacklog && (
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in">
+        <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline-strong)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-9 h-9 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center shrink-0 mt-0.5">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
@@ -1783,7 +1796,7 @@ export function StrategyBuilder() {
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleAutoShiftBacklog}
-              className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs shadow transition-all flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] font-bold text-xs shadow transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Shift Schedule (+{metrics.backlogDays}d)</span>
@@ -1793,7 +1806,7 @@ export function StrategyBuilder() {
                 sfxClick();
                 setActiveTab("backlog");
               }}
-              className="px-3 py-1.5 rounded-xl surface-elevated border border-[var(--hairline)] text-xs font-semibold hover:border-[var(--accent)]/40 transition-colors"
+              className="px-3 py-1.5 rounded-xl surface-elevated border border-[var(--hairline)] text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)] transition-colors cursor-pointer"
             >
               View Backlog
             </button>
@@ -1810,14 +1823,14 @@ export function StrategyBuilder() {
             <span className="text-[var(--muted)]">{plan.studentName}</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-bold text-[var(--accent)]">
+            <span className="font-bold text-[var(--ink)]">
               {metrics.completedTasksCount} / {metrics.totalTasksCount} Chapters Completed ({metrics.completionRatePercent}%)
             </span>
           </div>
         </div>
         <div className="w-full h-2.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-500 transition-all duration-500"
+            className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
             style={{ width: `${Math.min(100, Math.max(2, metrics.completionRatePercent))}%` }}
           />
         </div>
@@ -1833,14 +1846,20 @@ export function StrategyBuilder() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "today"
-                ? "bg-[var(--accent)] text-white shadow"
+                ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow"
                 : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]"
             }`}
           >
-            <Flame className="w-4 h-4 text-amber-500 fill-amber-500" />
+            <Flame className="w-4 h-4" />
             <span>Today</span>
             {todayDay && todayDay.tasks.length > 0 && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20">
+              <span
+                className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                  activeTab === "today"
+                    ? "bg-[var(--accent-ink)]/15 text-[var(--accent-ink)]"
+                    : "bg-[var(--surface-2)] text-[var(--muted)]"
+                }`}
+              >
                 {todayDay.tasks.filter((t) => t.completed).length}/{todayDay.tasks.length}
               </span>
             )}
@@ -1851,9 +1870,9 @@ export function StrategyBuilder() {
               sfxClick();
               setActiveTab("planner");
             }}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "planner"
-                ? "bg-[var(--accent)] text-white shadow"
+                ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow"
                 : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]"
             }`}
           >
@@ -1866,15 +1885,21 @@ export function StrategyBuilder() {
               sfxClick();
               setActiveTab("syllabus");
             }}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "syllabus"
-                ? "bg-[var(--accent)] text-white shadow"
+                ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow"
                 : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]"
             }`}
           >
             <BookOpen className="w-4 h-4" />
             <span>Subject-wise Syllabus &amp; PDFs</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20">
+            <span
+              className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                activeTab === "syllabus"
+                  ? "bg-[var(--accent-ink)]/15 text-[var(--accent-ink)]"
+                  : "bg-[var(--surface-2)] text-[var(--muted)]"
+              }`}
+            >
               {overallSyllabusStats.pct}%
             </span>
           </button>
@@ -1884,9 +1909,9 @@ export function StrategyBuilder() {
               sfxClick();
               setActiveTab("calendar");
             }}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "calendar"
-                ? "bg-[var(--accent)] text-white shadow"
+                ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow"
                 : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]"
             }`}
           >
@@ -1899,16 +1924,16 @@ export function StrategyBuilder() {
               sfxClick();
               setActiveTab("backlog");
             }}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "backlog"
-                ? "bg-[var(--accent)] text-white shadow"
+                ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow"
                 : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]"
             }`}
           >
             <AlertTriangle className="w-4 h-4" />
             <span>Backlog Analyzer</span>
             {metrics.hasActiveBacklog && (
-              <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-current" />
             )}
           </button>
         </div>
@@ -1921,7 +1946,7 @@ export function StrategyBuilder() {
               const el = document.getElementById(`day-${todayIso}`);
               if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
             }}
-            className="px-3 py-1.5 rounded-lg border border-[var(--hairline)] hover:border-[var(--accent)] text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] transition-colors shrink-0"
+            className="px-3 py-1.5 rounded-lg border border-[var(--hairline)] hover:border-[var(--ink)] text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] transition-colors shrink-0"
           >
             Jump to Today
           </button>
@@ -1936,8 +1961,8 @@ export function StrategyBuilder() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] flex items-center gap-1.5">
-                    <Flame className="w-4 h-4 text-amber-500 fill-amber-500" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
+                    <Flame className="w-4 h-4" />
                     Today&apos;s Focus
                   </span>
                   <span className="text-xs text-[var(--muted)]">•</span>
@@ -1955,9 +1980,9 @@ export function StrategyBuilder() {
                 <div className="inline-flex rounded-xl bg-[var(--surface-2)] p-0.5 border border-[var(--hairline)]">
                   <button
                     onClick={() => handleChangeDayType(todayIso, "working")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                       (todayDay?.dayType || "working") === "working"
-                        ? "bg-amber-500 text-black shadow-sm"
+                        ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm"
                         : "text-[var(--muted)] hover:text-[var(--ink)]"
                     }`}
                     title="School working day (5h study target)"
@@ -1967,9 +1992,9 @@ export function StrategyBuilder() {
                   </button>
                   <button
                     onClick={() => handleChangeDayType(todayIso, "holiday")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                       todayDay?.dayType === "holiday"
-                        ? "bg-emerald-500 text-white shadow-sm"
+                        ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm"
                         : "text-[var(--muted)] hover:text-[var(--ink)]"
                     }`}
                     title="Official Holiday / Sunday (10h study target)"
@@ -1979,9 +2004,9 @@ export function StrategyBuilder() {
                   </button>
                   <button
                     onClick={() => handleChangeDayType(todayIso, "self_leave")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                       todayDay?.dayType === "self_leave"
-                        ? "bg-purple-500 text-white shadow-sm"
+                        ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm"
                         : "text-[var(--muted)] hover:text-[var(--ink)]"
                     }`}
                     title="Self Leave / Prep Bunk (8.5h study target)"
@@ -1993,7 +2018,7 @@ export function StrategyBuilder() {
 
                 <button
                   onClick={() => handleOpenAddTask(todayIso)}
-                  className="px-3.5 py-1.5 rounded-xl bg-[var(--accent)] hover:opacity-90 text-white text-xs font-bold shadow flex items-center gap-1.5 transition-all cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] text-xs font-bold shadow flex items-center gap-1.5 transition-all cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Chapter for Today</span>
@@ -2011,7 +2036,7 @@ export function StrategyBuilder() {
               </div>
               <div className="p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)]">
                 <div className="text-[10px] font-bold text-[var(--muted)] uppercase">Scheduled Hours</div>
-                <div className="text-base font-black text-indigo-500 mt-0.5">
+                <div className="text-base font-black text-[var(--ink)] mt-0.5">
                   {(todayDay?.tasks || []).reduce((acc, t) => acc + (t.estHours || 0), 0)} Hours
                 </div>
               </div>
@@ -2023,8 +2048,8 @@ export function StrategyBuilder() {
               </div>
               <div className="p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)]">
                 <div className="text-[10px] font-bold text-[var(--muted)] uppercase">Active Backlog</div>
-                <div className={`text-base font-black mt-0.5 ${pastBacklogTasks.length > 0 ? "text-rose-500" : "text-emerald-500"}`}>
-                  {pastBacklogTasks.length > 0 ? `${pastBacklogTasks.length} Pending` : "0 (On Track! 🎉)"}
+                <div className="text-base font-black mt-0.5 text-[var(--ink)]">
+                  {pastBacklogTasks.length > 0 ? `${pastBacklogTasks.length} Pending` : "0 (On Track)"}
                 </div>
               </div>
             </div>
@@ -2041,7 +2066,7 @@ export function StrategyBuilder() {
               </h3>
               <button
                 onClick={() => handleOpenAddTask(todayIso)}
-                className="text-xs font-bold text-[var(--accent)] hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-[var(--ink)] hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Another Task</span>
@@ -2050,7 +2075,7 @@ export function StrategyBuilder() {
 
             {(!todayDay || todayDay.tasks.length === 0) ? (
               <div className="text-center py-12 surface-elevated rounded-3xl border border-[var(--hairline)] p-6 space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center mx-auto">
                   <Flame className="w-6 h-6" />
                 </div>
                 <h4 className="font-bold text-sm text-[var(--ink)]">No tasks scheduled for today yet</h4>
@@ -2059,7 +2084,7 @@ export function StrategyBuilder() {
                 </p>
                 <button
                   onClick={() => handleOpenAddTask(todayIso)}
-                  className="px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold shadow hover:opacity-90 transition-opacity inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold shadow hover:opacity-90 transition-opacity inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Assign Today&apos;s First Chapter</span>
@@ -2075,8 +2100,8 @@ export function StrategyBuilder() {
                       key={task.id}
                       className={`surface-elevated rounded-2xl border p-4 transition-all space-y-3 ${
                         task.completed
-                          ? "bg-emerald-500/[0.04] border-emerald-500/30 opacity-85"
-                          : "border-[var(--hairline)] hover:border-[var(--accent)]/40 shadow-sm"
+                          ? "bg-[var(--surface-2)]/60 border-[var(--hairline)] opacity-75"
+                          : "border-[var(--hairline)] hover:border-[var(--hairline-strong)] shadow-sm"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -2086,13 +2111,13 @@ export function StrategyBuilder() {
                             onClick={() => handleToggleTask(todayIso, task.id)}
                             className={`mt-0.5 shrink-0 transition-transform active:scale-90 cursor-pointer ${
                               task.completed
-                                ? "text-emerald-500"
-                                : "text-[var(--muted)] hover:text-[var(--accent)]"
+                                ? "text-[var(--ink)]"
+                                : "text-[var(--muted)] hover:text-[var(--ink)]"
                             }`}
                             title={task.completed ? "Mark incomplete" : "Mark completed"}
                           >
                             {task.completed ? (
-                              <CheckCircle2 className="w-6 h-6 fill-emerald-500/15" />
+                              <CheckCircle2 className="w-6 h-6" />
                             ) : (
                               <Circle className="w-6 h-6" />
                             )}
@@ -2101,11 +2126,7 @@ export function StrategyBuilder() {
                           <div className="space-y-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span
-                                className="text-[10px] font-black px-2 py-0.5 rounded-md"
-                                style={{
-                                  backgroundColor: subject?.bgLight || "rgba(59, 130, 246, 0.12)",
-                                  color: subject?.color || "#3b82f6",
-                                }}
+                                className="text-[10px] font-black px-2 py-0.5 rounded-md border border-[var(--hairline)] bg-[var(--surface-2)] text-[var(--ink)]"
                               >
                                 {subject?.icon} {task.subjectName}
                               </span>
@@ -2117,24 +2138,24 @@ export function StrategyBuilder() {
                                 <span>{task.estHours}h planned</span>
                               </span>
                               {task.isPartial && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/20 flex items-center gap-1">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center gap-1">
                                   <Layers className="w-3 h-3" />
                                   <span>Part {task.partialIndex} of {task.totalPartials}</span>
                                 </span>
                               )}
                               {task.timeRange && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center gap-1">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center gap-1">
                                   <Clock className="w-3 h-3" />
                                   <span>{task.timeRange.label || `${formatVideoTime(task.timeRange.startSec)} - ${formatVideoTime(task.timeRange.endSec)}`}</span>
                                 </span>
                               )}
                               {task.topicName && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)]">
                                   Topic: {task.topicName}
                                 </span>
                               )}
                               {task.isSplitParent && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center gap-1">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center gap-1">
                                   <Split className="w-3 h-3" />
                                   <span>Split Parent ({task.progressPercent ?? (task.completed ? 100 : 0)}%)</span>
                                 </span>
@@ -2158,7 +2179,7 @@ export function StrategyBuilder() {
                               <div className="pt-2 border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
                                   <span className="text-[11px] font-bold text-[var(--muted)]">Sub-unit Progress:</span>
-                                  <span className="text-xs font-mono font-bold text-[var(--accent)]">{task.progressPercent ?? (task.completed ? 100 : 0)}%</span>
+                                  <span className="text-xs font-mono font-bold text-[var(--ink)]">{task.progressPercent ?? (task.completed ? 100 : 0)}%</span>
                                 </div>
                                 <div className="flex items-center gap-1">
                                   {[0, 25, 50, 75, 100].map((pct) => (
@@ -2167,7 +2188,7 @@ export function StrategyBuilder() {
                                       onClick={() => handleUpdateTaskProgress(todayIso, task.id, pct)}
                                       className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
                                         (task.progressPercent ?? (task.completed ? 100 : 0)) === pct
-                                          ? "bg-[var(--accent)] text-white shadow-xs"
+                                          ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-xs"
                                           : "bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)]"
                                       }`}
                                     >
@@ -2183,13 +2204,13 @@ export function StrategyBuilder() {
                               <div className="pt-2 border-t border-[var(--hairline)] space-y-1">
                                 <div className="flex items-center justify-between text-[11px]">
                                   <span className="font-bold text-[var(--muted)]">Parent Lecture Progress (from sub-units):</span>
-                                  <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                                  <span className="font-mono font-bold text-[var(--ink)]">
                                     {task.progressPercent ?? (task.completed ? 100 : 0)}%
                                   </span>
                                 </div>
                                 <div className="w-full h-1.5 bg-[var(--surface-2)] rounded-full overflow-hidden">
                                   <div
-                                    className="h-full bg-emerald-500 transition-all duration-300 rounded-full"
+                                    className="h-full bg-[var(--accent)] transition-all duration-300 rounded-full"
                                     style={{ width: `${task.progressPercent ?? (task.completed ? 100 : 0)}%` }}
                                   />
                                 </div>
@@ -2204,7 +2225,7 @@ export function StrategyBuilder() {
                           {!task.isPartial && (
                             <button
                               onClick={() => handleOpenSplitModal(todayIso, task)}
-                              className="p-1.5 rounded-xl border border-[var(--hairline)] hover:bg-[var(--surface-2)] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer text-indigo-500"
+                              className="p-1.5 rounded-xl border border-[var(--hairline)] hover:bg-[var(--surface-2)] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer text-[var(--ink)]"
                               title="Split task into partial sub-units across multiple days"
                             >
                               <Scissors className="w-3.5 h-3.5" />
@@ -2224,7 +2245,7 @@ export function StrategyBuilder() {
                               })
                             }
                             className={`p-1.5 rounded-xl border border-[var(--hairline)] hover:bg-[var(--surface-2)] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
-                              task.videoUrl ? "text-red-500" : "text-[var(--muted)]"
+                              task.videoUrl ? "text-[var(--ink)]" : "text-[var(--muted)]"
                             }`}
                             title={task.videoUrl ? "Edit YouTube Link" : "Attach YouTube Link"}
                           >
@@ -2236,7 +2257,7 @@ export function StrategyBuilder() {
 
                           <button
                             onClick={() => handleDeleteTask(todayIso, task.id)}
-                            className="p-1.5 rounded-xl text-[var(--muted)] hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                             title="Delete task from today"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -2244,9 +2265,9 @@ export function StrategyBuilder() {
                         </div>
                       </div>
 
-                      {/* Video Player Card Feature (When video link is attached) */}
+                      {/* Video Player Card Feature */}
                       {task.videoUrl ? (
-                        <div className="p-3 rounded-2xl bg-gradient-to-r from-red-500/5 via-purple-500/5 to-indigo-500/5 border border-red-500/20 flex flex-wrap items-center justify-between gap-3">
+                        <div className="p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)] flex flex-wrap items-center justify-between gap-3">
                           <div className="flex items-center gap-3 min-w-0">
                             {videoId ? (
                               <div className="relative w-16 h-10 rounded-lg overflow-hidden shrink-0 bg-black">
@@ -2260,18 +2281,18 @@ export function StrategyBuilder() {
                                 </div>
                               </div>
                             ) : (
-                              <div className="w-10 h-10 rounded-xl bg-red-600/10 text-red-500 flex items-center justify-center shrink-0">
+                              <div className="w-10 h-10 rounded-xl bg-[var(--surface)] border border-[var(--hairline)] text-[var(--ink)] flex items-center justify-center shrink-0">
                                 <Youtube className="w-5 h-5" />
                               </div>
                             )}
 
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
-                                <span className="text-[10px] font-black uppercase tracking-wider text-red-500 flex items-center gap-1">
+                                <span className="text-[10px] font-black uppercase tracking-wider text-[var(--ink)] flex items-center gap-1">
                                   <Youtube className="w-3 h-3" />
                                   Lecture Video Attached
                                 </span>
-                                <span className="inline-flex items-center gap-1 text-[10px] text-emerald-500 font-bold">
+                                <span className="inline-flex items-center gap-1 text-[10px] text-[var(--muted)] font-bold">
                                   <ShieldCheck className="w-3 h-3" />
                                   Ad-Shield Ready
                                 </span>
@@ -2297,9 +2318,9 @@ export function StrategyBuilder() {
                                   isCompleted: task.completed,
                                 });
                               }}
-                              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs shadow-md shadow-red-600/20 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+                              className="px-3.5 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] font-bold text-xs shadow-md active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
                             >
-                              <Play className="w-3.5 h-3.5 fill-white" />
+                              <Play className="w-3.5 h-3.5 fill-current" />
                               <span>Watch in In-App Player</span>
                             </button>
                           </div>
@@ -2335,12 +2356,12 @@ export function StrategyBuilder() {
             )}
           </div>
 
-          {/* Past Backlogs Catch-Up Section (If any past tasks remain incomplete) */}
+          {/* Past Backlogs Catch-Up Section */}
           {pastBacklogTasks.length > 0 && (
-            <div className="surface-elevated p-4 sm:p-5 rounded-3xl border border-rose-500/30 bg-rose-500/[0.02] space-y-3 mt-6">
+            <div className="surface-elevated p-4 sm:p-5 rounded-3xl border border-[var(--hairline-strong)] bg-[var(--surface-2)]/40 space-y-3 mt-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center">
                     <AlertTriangle className="w-4 h-4" />
                   </div>
                   <div>
@@ -2355,7 +2376,7 @@ export function StrategyBuilder() {
 
                 <button
                   onClick={handleAutoShiftBacklog}
-                  className="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-xs font-bold hover:bg-rose-500/20 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Auto-Reschedule Schedule (+{metrics.backlogDays}d)</span>
@@ -2368,12 +2389,12 @@ export function StrategyBuilder() {
                   return (
                     <div
                       key={`backlog-${day.date}-${task.id}`}
-                      className="p-3 rounded-2xl bg-[var(--surface)] border border-rose-500/20 flex flex-wrap items-center justify-between gap-3 shadow-sm"
+                      className="p-3 rounded-2xl bg-[var(--surface)] border border-[var(--hairline-strong)] flex flex-wrap items-center justify-between gap-3 shadow-sm"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <button
                           onClick={() => handleToggleTask(day.date, task.id)}
-                          className="shrink-0 text-rose-400 hover:text-emerald-500 transition-colors cursor-pointer"
+                          className="shrink-0 text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
                           title="Mark task completed"
                         >
                           <Circle className="w-5 h-5" />
@@ -2381,15 +2402,11 @@ export function StrategyBuilder() {
 
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-rose-500/10 text-rose-500 border border-rose-500/20">
+                            <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)]">
                               Due {formatFriendlyDate(day.date)}
                             </span>
                             <span
-                              className="text-[10px] font-black px-2 py-0.5 rounded-md"
-                              style={{
-                                backgroundColor: subject?.bgLight || "rgba(59, 130, 246, 0.12)",
-                                color: subject?.color || "#3b82f6",
-                              }}
+                              className="text-[10px] font-black px-2 py-0.5 rounded-md border border-[var(--hairline)] bg-[var(--surface-2)] text-[var(--ink)]"
                             >
                               {subject?.icon} {task.subjectName}
                             </span>
@@ -2419,7 +2436,7 @@ export function StrategyBuilder() {
                                 isCompleted: task.completed,
                               });
                             }}
-                            className="px-2.5 py-1.5 rounded-xl bg-red-600/10 text-red-600 dark:text-red-400 border border-red-500/20 text-xs font-semibold hover:bg-red-600/20 transition-colors flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-1 cursor-pointer"
                           >
                             <Play className="w-3 h-3 fill-current" />
                             <span>Lecture</span>
@@ -2428,10 +2445,10 @@ export function StrategyBuilder() {
 
                         <button
                           onClick={() => handleShiftBacklogTaskToToday(day.date, task.id)}
-                          className="px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--hairline)] hover:border-[var(--accent)] text-xs font-semibold text-[var(--ink)] transition-colors flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl surface-elevated border border-[var(--hairline)] hover:border-[var(--ink)] text-xs font-semibold text-[var(--ink)] transition-colors flex items-center gap-1 cursor-pointer"
                           title="Move this task to today's schedule"
                         >
-                          <ArrowRight className="w-3 h-3 text-[var(--accent)]" />
+                          <ArrowRight className="w-3 h-3 text-[var(--ink)]" />
                           <span>Shift to Today</span>
                         </button>
                       </div>
@@ -2456,8 +2473,8 @@ export function StrategyBuilder() {
                   sfxClick();
                   setDayFilter("all");
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  dayFilter === "all" ? "bg-[var(--ink)] text-[var(--surface)]" : "text-[var(--muted)] hover:bg-[var(--surface-2)]"
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  dayFilter === "all" ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "text-[var(--muted)] hover:bg-[var(--surface-2)]"
                 }`}
               >
                 All Days ({plan.days.length})
@@ -2467,44 +2484,44 @@ export function StrategyBuilder() {
                   sfxClick();
                   setDayFilter("working");
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  dayFilter === "working" ? "bg-amber-500 text-black" : "text-[var(--muted)] hover:bg-[var(--surface-2)]"
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  dayFilter === "working" ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "text-[var(--muted)] hover:bg-[var(--surface-2)]"
                 }`}
               >
-                🏫 School ({metrics.totalWorkingDays})
+                School ({metrics.totalWorkingDays})
               </button>
               <button
                 onClick={() => {
                   sfxClick();
                   setDayFilter("holiday");
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  dayFilter === "holiday" ? "bg-emerald-500 text-white" : "text-[var(--muted)] hover:bg-[var(--surface-2)]"
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  dayFilter === "holiday" ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "text-[var(--muted)] hover:bg-[var(--surface-2)]"
                 }`}
               >
-                🏖️ Holidays ({metrics.totalHolidays})
+                Holidays ({metrics.totalHolidays})
               </button>
               <button
                 onClick={() => {
                   sfxClick();
                   setDayFilter("self_leave");
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  dayFilter === "self_leave" ? "bg-purple-500 text-white" : "text-[var(--muted)] hover:bg-[var(--surface-2)]"
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  dayFilter === "self_leave" ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "text-[var(--muted)] hover:bg-[var(--surface-2)]"
                 }`}
               >
-                🛌 Self Leaves ({metrics.totalSelfLeaves})
+                Self Leaves ({metrics.totalSelfLeaves})
               </button>
               <button
                 onClick={() => {
                   sfxClick();
                   setDayFilter("backlog");
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  dayFilter === "backlog" ? "bg-rose-500 text-white" : "text-[var(--muted)] hover:bg-[var(--surface-2)]"
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  dayFilter === "backlog" ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "text-[var(--muted)] hover:bg-[var(--surface-2)]"
                 }`}
               >
-                ⚠️ Backlogs
+                Backlogs
               </button>
             </div>
 
@@ -2512,7 +2529,7 @@ export function StrategyBuilder() {
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={handleClearAllStrategyTasks}
-                className="px-2.5 py-1.5 rounded-xl border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 text-xs font-semibold flex items-center gap-1 transition-colors"
+                className="px-2.5 py-1.5 rounded-xl border border-[var(--hairline-strong)] text-[var(--ink)] hover:bg-[var(--surface-2)] text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                 title="Make every date blank by clearing all assigned chapters"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -2527,7 +2544,7 @@ export function StrategyBuilder() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search chapter, subject..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-xs text-[var(--ink)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-xs text-[var(--ink)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--ink)]"
                 />
               </div>
             </div>
@@ -2553,10 +2570,10 @@ export function StrategyBuilder() {
                     id={`day-${day.date}`}
                     className={`surface-elevated rounded-2xl border transition-all ${
                       isToday
-                        ? "border-[var(--accent)] shadow-md ring-2 ring-[var(--accent)]/20"
+                        ? "border-[var(--ink)] shadow-md ring-2 ring-[var(--ink)]/20"
                         : hasBacklog
-                        ? "border-rose-500/40 bg-rose-500/[0.02]"
-                        : "border-[var(--hairline)] hover:border-[var(--accent)]/30"
+                        ? "border-[var(--hairline-strong)] border-dashed bg-[var(--surface-2)]/30"
+                        : "border-[var(--hairline)] hover:border-[var(--hairline-strong)]"
                     } p-4`}
                   >
                     {/* Day Header */}
@@ -2568,12 +2585,12 @@ export function StrategyBuilder() {
                               {formatFriendlyDate(day.date)}
                             </span>
                             {isToday && (
-                              <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[var(--accent)] text-white">
+                              <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[var(--accent)] text-[var(--accent-ink)]">
                                 TODAY
                               </span>
                             )}
                             {hasBacklog && (
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-500 border border-rose-500/20">
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)]">
                                 BACKLOG
                               </span>
                             )}
@@ -2589,9 +2606,9 @@ export function StrategyBuilder() {
                         <div className="inline-flex rounded-xl bg-[var(--surface-2)] p-0.5 border border-[var(--hairline)]">
                           <button
                             onClick={() => handleChangeDayType(day.date, "working")}
-                            className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 ${
+                            className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 cursor-pointer ${
                               day.dayType === "working"
-                                ? "bg-amber-500 text-black shadow-sm"
+                                ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm"
                                 : "text-[var(--muted)] hover:text-[var(--ink)]"
                             }`}
                             title="School working day (5h study target)"
@@ -2602,9 +2619,9 @@ export function StrategyBuilder() {
 
                           <button
                             onClick={() => handleChangeDayType(day.date, "holiday")}
-                            className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 ${
+                            className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 cursor-pointer ${
                               day.dayType === "holiday"
-                                ? "bg-emerald-500 text-white shadow-sm"
+                                ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm"
                                 : "text-[var(--muted)] hover:text-[var(--ink)]"
                             }`}
                             title="Official Holiday / Sunday (10h study target)"
@@ -2615,9 +2632,9 @@ export function StrategyBuilder() {
 
                           <button
                             onClick={() => handleChangeDayType(day.date, "self_leave")}
-                            className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 ${
+                            className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 cursor-pointer ${
                               day.dayType === "self_leave"
-                                ? "bg-purple-500 text-white shadow-sm"
+                                ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm"
                                 : "text-[var(--muted)] hover:text-[var(--ink)]"
                             }`}
                             title="School self-leave / prep bunk (8.5h study target)"
@@ -2630,7 +2647,7 @@ export function StrategyBuilder() {
                         {/* Add Chapter to this day button */}
                         <button
                           onClick={() => handleOpenAddTask(day.date)}
-                          className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white border border-[var(--hairline)] text-xs font-semibold text-[var(--ink)] transition-colors"
+                          className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] border border-[var(--hairline)] text-xs font-semibold text-[var(--ink)] transition-colors cursor-pointer"
                           title="Add another chapter to this day"
                         >
                           <Plus className="w-3.5 h-3.5" />
@@ -2639,13 +2656,13 @@ export function StrategyBuilder() {
                       </div>
                     </div>
 
-                    {/* Day Scheduled Chapters (Multiple chapters per day supported!) */}
+                    {/* Day Scheduled Chapters */}
                     {day.tasks.length === 0 ? (
                       <div className="py-4 text-center text-xs text-[var(--muted)] border border-dashed border-[var(--hairline)] rounded-xl">
                         No chapters assigned for this date yet.{" "}
                         <button
                           onClick={() => handleOpenAddTask(day.date)}
-                          className="text-[var(--accent)] font-bold underline ml-1"
+                          className="text-[var(--ink)] font-bold underline ml-1"
                         >
                           + Add a chapter
                         </button>
@@ -2659,9 +2676,9 @@ export function StrategyBuilder() {
                               key={task.id}
                               className={`p-3 rounded-xl border transition-all flex items-start justify-between gap-3 ${
                                 task.completed
-                                  ? "bg-emerald-500/[0.04] border-emerald-500/20 opacity-80"
+                                  ? "bg-[var(--surface-2)]/60 border-[var(--hairline)] opacity-75"
                                   : isPast
-                                  ? "bg-rose-500/[0.03] border-rose-500/20"
+                                  ? "bg-[var(--surface-2)]/40 border-[var(--hairline-strong)]"
                                   : "bg-[var(--surface)] border-[var(--hairline)] hover:border-[var(--hairline-strong)]"
                               }`}
                             >
@@ -2669,17 +2686,15 @@ export function StrategyBuilder() {
                               <div className="flex items-start gap-2.5 min-w-0">
                                 <button
                                   onClick={() => handleToggleTask(day.date, task.id)}
-                                  className={`mt-0.5 shrink-0 rounded-lg transition-transform active:scale-90 ${
+                                  className={`mt-0.5 shrink-0 rounded-lg transition-transform active:scale-90 cursor-pointer ${
                                     task.completed
-                                      ? "text-emerald-500"
-                                      : isPast
-                                      ? "text-rose-400 hover:text-rose-500"
-                                      : "text-[var(--muted)] hover:text-[var(--accent)]"
+                                      ? "text-[var(--ink)]"
+                                      : "text-[var(--muted)] hover:text-[var(--ink)]"
                                   }`}
                                   title={task.completed ? "Mark incomplete" : "Mark completed"}
                                 >
                                   {task.completed ? (
-                                    <CheckCircle2 className="w-5 h-5 fill-emerald-500/10" />
+                                    <CheckCircle2 className="w-5 h-5" />
                                   ) : (
                                     <Circle className="w-5 h-5" />
                                   )}
@@ -2689,11 +2704,7 @@ export function StrategyBuilder() {
                                   <div className="flex items-center gap-2 flex-wrap">
                                     {/* Subject Tag */}
                                     <span
-                                      className="text-[10px] font-black px-2 py-0.5 rounded-md"
-                                      style={{
-                                        backgroundColor: subject?.bgLight || "rgba(59, 130, 246, 0.1)",
-                                        color: subject?.color || "#3b82f6",
-                                      }}
+                                      className="text-[10px] font-black px-2 py-0.5 rounded-md border border-[var(--hairline)] bg-[var(--surface-2)] text-[var(--ink)]"
                                     >
                                       {subject?.icon} {task.subjectName}
                                     </span>
@@ -2708,27 +2719,27 @@ export function StrategyBuilder() {
                                     </span>
 
                                     {task.isPartial && (
-                                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/20 flex items-center gap-1">
+                                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center gap-1">
                                         <Layers className="w-2.5 h-2.5" />
                                         <span>Part {task.partialIndex}/{task.totalPartials}</span>
                                       </span>
                                     )}
 
                                     {task.timeRange && (
-                                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center gap-1">
+                                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center gap-1">
                                         <Clock className="w-2.5 h-2.5" />
                                         <span>{task.timeRange.label || `${formatVideoTime(task.timeRange.startSec)}-${formatVideoTime(task.timeRange.endSec)}`}</span>
                                       </span>
                                     )}
 
                                     {task.topicName && (
-                                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)]">
                                         {task.topicName}
                                       </span>
                                     )}
 
                                     {task.isSplitParent && (
-                                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center gap-1">
+                                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] flex items-center gap-1">
                                         <Split className="w-2.5 h-2.5" />
                                         <span>Parent ({task.progressPercent ?? (task.completed ? 100 : 0)}%)</span>
                                       </span>
@@ -2753,7 +2764,7 @@ export function StrategyBuilder() {
                                   {task.isPartial && (
                                     <div className="mt-1.5 pt-1.5 border-t border-[var(--hairline)] flex flex-wrap items-center gap-1.5">
                                       <span className="text-[10px] font-bold text-[var(--muted)]">Progress:</span>
-                                      <span className="text-[10px] font-mono font-bold text-[var(--accent)]">{task.progressPercent ?? (task.completed ? 100 : 0)}%</span>
+                                      <span className="text-[10px] font-mono font-bold text-[var(--ink)]">{task.progressPercent ?? (task.completed ? 100 : 0)}%</span>
                                       <div className="flex items-center gap-1 ml-auto">
                                         {[0, 25, 50, 75, 100].map((pct) => (
                                           <button
@@ -2761,7 +2772,7 @@ export function StrategyBuilder() {
                                             onClick={() => handleUpdateTaskProgress(day.date, task.id, pct)}
                                             className={`px-1 py-0.5 rounded text-[9px] font-bold cursor-pointer transition-colors ${
                                               (task.progressPercent ?? (task.completed ? 100 : 0)) === pct
-                                                ? "bg-[var(--accent)] text-white shadow-xs"
+                                                ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-xs"
                                                 : "bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)]"
                                             }`}
                                           >
@@ -2777,13 +2788,13 @@ export function StrategyBuilder() {
                                     <div className="mt-1.5 pt-1.5 border-t border-[var(--hairline)] space-y-1">
                                       <div className="flex items-center justify-between text-[10px]">
                                         <span className="font-bold text-[var(--muted)]">Total Sub-units Done:</span>
-                                        <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                                        <span className="font-mono font-bold text-[var(--ink)]">
                                           {task.progressPercent ?? (task.completed ? 100 : 0)}%
                                         </span>
                                       </div>
                                       <div className="w-full h-1 bg-[var(--surface-2)] rounded-full overflow-hidden">
                                         <div
-                                          className="h-full bg-emerald-500 transition-all duration-300 rounded-full"
+                                          className="h-full bg-[var(--accent)] transition-all duration-300 rounded-full"
                                           style={{ width: `${task.progressPercent ?? (task.completed ? 100 : 0)}%` }}
                                         />
                                       </div>
@@ -2806,12 +2817,12 @@ export function StrategyBuilder() {
                                             isCompleted: task.completed,
                                           });
                                         }}
-                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-red-600/10 text-red-600 dark:text-red-400 border border-red-500/20 text-[10px] font-bold hover:bg-red-600/20 transition-all cursor-pointer"
+                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--accent)] text-[var(--accent-ink)] text-[10px] font-bold hover:opacity-90 transition-all cursor-pointer"
                                         title="Watch lecture video in Ad-Shield player"
                                       >
                                         <Play className="w-2.5 h-2.5 fill-current" />
                                         <span>Watch Video</span>
-                                        <ShieldCheck className="w-2.5 h-2.5 text-emerald-500" />
+                                        <ShieldCheck className="w-2.5 h-2.5" />
                                       </button>
                                     </div>
                                   )}
@@ -2824,7 +2835,7 @@ export function StrategyBuilder() {
                                 {!task.isPartial && (
                                   <button
                                     onClick={() => handleOpenSplitModal(day.date, task)}
-                                    className="p-1 rounded-lg text-indigo-500 hover:bg-indigo-500/10 transition-colors cursor-pointer"
+                                    className="p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                                     title="Split task into sub-units across multiple days"
                                   >
                                     <Scissors className="w-3.5 h-3.5" />
@@ -2845,8 +2856,8 @@ export function StrategyBuilder() {
                                   }}
                                   className={`p-1 rounded-lg transition-colors cursor-pointer ${
                                     task.videoUrl
-                                      ? "text-red-500 hover:bg-red-500/10"
-                                      : "text-[var(--muted)] hover:text-red-500 hover:bg-red-500/10"
+                                      ? "text-[var(--ink)] hover:bg-[var(--surface-2)]"
+                                      : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]"
                                   }`}
                                   title={task.videoUrl ? "Edit / Replace YouTube Video" : "Attach YouTube Lecture Video"}
                                 >
@@ -2855,7 +2866,7 @@ export function StrategyBuilder() {
 
                                 <button
                                   onClick={() => handleDeleteTask(day.date, task.id)}
-                                  className="p-1 rounded-lg text-[var(--muted)] hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                                  className="p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                                   title="Remove chapter from this day"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -2936,7 +2947,7 @@ export function StrategyBuilder() {
               <div className="flex items-center gap-2 flex-wrap">
                 <button
                   onClick={handleClearAllSyllabusProgress}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 text-xs font-semibold transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--hairline-strong)] text-[var(--ink)] hover:bg-[var(--surface-2)] text-xs font-semibold transition-colors cursor-pointer"
                   title="Clear all chapter mastery checkboxes"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -2947,7 +2958,7 @@ export function StrategyBuilder() {
                   href={currentSubject.officialPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-bold hover:bg-blue-500/20 transition-colors"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)] text-xs font-bold hover:bg-[var(--surface)] transition-colors"
                   title="Open Official CBSE Academic Syllabus Document"
                 >
                   <FileText className="w-3.5 h-3.5" />
@@ -2981,20 +2992,20 @@ export function StrategyBuilder() {
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-[11px] font-bold text-[var(--muted)]">Ch {idx + 1}</span>
-                            <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                            <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)]">
                               {ch.unit}
                             </span>
                             {ch.weightageMarks && (
-                              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--hairline)]">
                                 ~{ch.weightageMarks} Marks
                               </span>
                             )}
                             <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${
                               ch.difficulty === "Hard"
-                                ? "bg-rose-500/10 text-rose-500"
+                                ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                                 : ch.difficulty === "Medium"
-                                ? "bg-amber-500/10 text-amber-500"
-                                : "bg-emerald-500/10 text-emerald-500"
+                                ? "bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)]"
+                                : "bg-[var(--surface-2)] text-[var(--muted)] border border-[var(--hairline)]"
                             }`}>
                               {ch.difficulty}
                             </span>
@@ -3008,7 +3019,7 @@ export function StrategyBuilder() {
                         {/* 1-Click Schedule to Today */}
                         <button
                           onClick={() => handleScheduleChapterToday(currentSubject, ch)}
-                          className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white border border-[var(--hairline)] text-xs font-semibold text-[var(--ink)] transition-colors flex items-center gap-1 shrink-0"
+                          className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] border border-[var(--hairline)] text-xs font-semibold text-[var(--ink)] transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
                           title="Schedule this chapter directly into today's study plan"
                         >
                           <Plus className="w-3.5 h-3.5" />
@@ -3091,7 +3102,7 @@ export function StrategyBuilder() {
               <button
                 type="button"
                 onClick={handleResetAttendanceSundaysOnly}
-                className="px-3 py-1.5 rounded-xl border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-xl border border-[var(--hairline-strong)] text-[var(--ink)] hover:bg-[var(--surface-2)] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Marks only Sundays as Holiday, and every other day as School Working Day (0 self-leaves)"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -3100,16 +3111,16 @@ export function StrategyBuilder() {
 
               {/* Minimal Attendance Metrics Badges (Synced with Real-Date Remaining from Today) */}
               <div className="flex items-center gap-1.5 sm:gap-2 text-xs flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 font-bold text-[11px]" title={`${metrics.remainingWorkingDaysFromToday} school days left from today out of ${metrics.totalWorkingDays} total`}>
-                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)] font-bold text-[11px]" title={`${metrics.remainingWorkingDaysFromToday} school days left from today out of ${metrics.totalWorkingDays} total`}>
+                  <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />
                   School: {metrics.remainingWorkingDaysFromToday}d left <span className="opacity-60 text-[10px]">({metrics.totalWorkingDays} total)</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold text-[11px]" title={`${metrics.remainingHolidaysFromToday} holidays left from today out of ${metrics.totalHolidays} total`}>
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)] font-bold text-[11px]" title={`${metrics.remainingHolidaysFromToday} holidays left from today out of ${metrics.totalHolidays} total`}>
+                  <span className="w-2 h-2 rounded-full bg-[var(--muted)]" />
                   Holidays: {metrics.remainingHolidaysFromToday}d left <span className="opacity-60 text-[10px]">({metrics.totalHolidays} total)</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-bold text-[11px]" title={`${metrics.remainingSelfLeavesFromToday} self leaves left from today out of ${metrics.totalSelfLeaves} total`}>
-                  <span className="w-2 h-2 rounded-full bg-purple-500" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[var(--surface)] text-[var(--muted)] border border-dashed border-[var(--hairline-strong)] font-bold text-[11px]" title={`${metrics.remainingSelfLeavesFromToday} self leaves left from today out of ${metrics.totalSelfLeaves} total`}>
+                  <span className="w-2 h-2 rounded-full border border-[var(--ink)] bg-transparent" />
                   Leaves: {metrics.remainingSelfLeavesFromToday}d left <span className="opacity-60 text-[10px]">({metrics.totalSelfLeaves} total)</span>
                 </span>
               </div>
@@ -3120,7 +3131,7 @@ export function StrategyBuilder() {
           <div className="space-y-2">
             <div className="grid grid-cols-7 gap-1.5 sm:gap-2 text-center text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] pb-1 border-b border-[var(--hairline)]">
               {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((dayName, idx) => (
-                <div key={dayName} className={idx === 0 ? "text-emerald-500 font-extrabold" : ""}>
+                <div key={dayName} className={idx === 0 ? "text-[var(--ink)] font-extrabold" : ""}>
                   {dayName}
                 </div>
               ))}
@@ -3159,9 +3170,9 @@ export function StrategyBuilder() {
                           : "bg-[var(--surface)] hover:border-[var(--hairline-strong)] hover:shadow-xs"
                       } ${
                         day.dayType === "holiday"
-                          ? "border-emerald-500/35 bg-emerald-500/[0.04]"
+                          ? "border-[var(--hairline-strong)] bg-[var(--surface-2)]"
                           : day.dayType === "self_leave"
-                          ? "border-purple-500/35 bg-purple-500/[0.04]"
+                          ? "border-dashed border-[var(--hairline-strong)] bg-[var(--surface-2)]/50"
                           : "border-[var(--hairline)]"
                       }`}
                       title={`${formatFriendlyDate(day.date)}: ${
@@ -3185,10 +3196,10 @@ export function StrategyBuilder() {
                         <span
                           className={`w-2 h-2 rounded-full shrink-0 ${
                             day.dayType === "holiday"
-                              ? "bg-emerald-500"
+                              ? "bg-[var(--ink)]"
                               : day.dayType === "self_leave"
-                              ? "bg-purple-500"
-                              : "bg-amber-500"
+                              ? "border border-[var(--ink)] bg-transparent"
+                              : "bg-[var(--muted)]"
                           }`}
                         />
                       </div>
@@ -3198,10 +3209,10 @@ export function StrategyBuilder() {
                         <span
                           className={`inline-flex items-center text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${
                             day.dayType === "holiday"
-                              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                              ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                               : day.dayType === "self_leave"
-                              ? "bg-purple-500/15 text-purple-600 dark:text-purple-400"
-                              : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                              ? "border border-dashed border-[var(--hairline-strong)] text-[var(--muted)] bg-[var(--surface)]"
+                              : "bg-[var(--surface-2)] text-[var(--ink)]"
                           }`}
                         >
                           {day.dayType === "holiday"
@@ -3218,7 +3229,7 @@ export function StrategyBuilder() {
                           {day.tasks.length > 0 ? `${day.tasks.length} ch` : "—"}
                         </span>
                         {hasBacklog && (
-                          <span className="font-black text-rose-500">Backlog</span>
+                          <span className="font-black text-[var(--ink)] underline decoration-dotted">Backlog</span>
                         )}
                       </div>
                     </button>
@@ -3257,16 +3268,16 @@ export function StrategyBuilder() {
                             }}
                             className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
                               day.dayType === "working"
-                                ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold"
+                                ? "bg-[var(--accent)] text-[var(--accent-ink)] font-bold"
                                 : "text-[var(--ink)] hover:bg-[var(--surface-2)] font-medium"
                             }`}
                           >
                             <div className="flex items-center gap-2">
-                              <School className="w-3.5 h-3.5 text-amber-500" />
+                              <School className={`w-3.5 h-3.5 ${day.dayType === "working" ? "text-[var(--accent-ink)]" : "text-[var(--muted)]"}`} />
                               <span>School Working</span>
                             </div>
                             {day.dayType === "working" && (
-                              <Check className="w-3.5 h-3.5 text-amber-500" />
+                              <Check className="w-3.5 h-3.5 text-[var(--accent-ink)]" />
                             )}
                           </button>
 
@@ -3281,16 +3292,16 @@ export function StrategyBuilder() {
                             }}
                             className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
                               day.dayType === "holiday"
-                                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold"
+                                ? "bg-[var(--accent)] text-[var(--accent-ink)] font-bold"
                                 : "text-[var(--ink)] hover:bg-[var(--surface-2)] font-medium"
                             }`}
                           >
                             <div className="flex items-center gap-2">
-                              <Sun className="w-3.5 h-3.5 text-emerald-500" />
+                              <Sun className={`w-3.5 h-3.5 ${day.dayType === "holiday" ? "text-[var(--accent-ink)]" : "text-[var(--muted)]"}`} />
                               <span>Holiday / Sunday</span>
                             </div>
                             {day.dayType === "holiday" && (
-                              <Check className="w-3.5 h-3.5 text-emerald-500" />
+                              <Check className="w-3.5 h-3.5 text-[var(--accent-ink)]" />
                             )}
                           </button>
 
@@ -3305,16 +3316,16 @@ export function StrategyBuilder() {
                             }}
                             className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
                               day.dayType === "self_leave"
-                                ? "bg-purple-500/15 text-purple-600 dark:text-purple-400 font-bold"
+                                ? "bg-[var(--accent)] text-[var(--accent-ink)] font-bold"
                                 : "text-[var(--ink)] hover:bg-[var(--surface-2)] font-medium"
                             }`}
                           >
                             <div className="flex items-center gap-2">
-                              <Bed className="w-3.5 h-3.5 text-purple-500" />
+                              <Bed className={`w-3.5 h-3.5 ${day.dayType === "self_leave" ? "text-[var(--accent-ink)]" : "text-[var(--muted)]"}`} />
                               <span>Self-Leave (Bunk)</span>
                             </div>
                             {day.dayType === "self_leave" && (
-                              <Check className="w-3.5 h-3.5 text-purple-500" />
+                              <Check className="w-3.5 h-3.5 text-[var(--accent-ink)]" />
                             )}
                           </button>
 
@@ -3374,7 +3385,7 @@ export function StrategyBuilder() {
               {shiftUndoSnapshot && (
                 <button
                   onClick={handleUndoAutoShift}
-                  className="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface)] border border-[var(--hairline-strong)] text-[var(--ink)] font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
                   title="Undo the last auto-shift and restore previous dates"
                 >
                   <Undo2 className="w-3.5 h-3.5" />
@@ -3386,7 +3397,7 @@ export function StrategyBuilder() {
                 <>
                   <button
                     onClick={handleClearAllBacklogs}
-                    className="px-3 py-2 rounded-xl border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3 py-2 rounded-xl border border-[var(--hairline-strong)] text-[var(--ink)] hover:bg-[var(--surface-2)] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                     title="Mark all overdue chapters from past days completed"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
@@ -3395,7 +3406,7 @@ export function StrategyBuilder() {
 
                   <button
                     onClick={handleOpenAutoShiftPreview}
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-black font-extrabold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] font-extrabold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                     title="Auto-shift overdue incomplete tasks forward with day-wise load balancing"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
@@ -3409,13 +3420,13 @@ export function StrategyBuilder() {
           <div className="grid sm:grid-cols-3 gap-3">
             <div className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--hairline)]">
               <span className="text-[10px] font-bold text-[var(--muted)] uppercase">Overdue Tasks</span>
-              <div className="text-2xl font-black text-rose-500 mt-1">{metrics.backlogTasksCount}</div>
+              <div className="text-2xl font-black text-[var(--ink)] mt-1">{metrics.backlogTasksCount}</div>
               <p className="text-[11px] text-[var(--muted)] mt-0.5">Chapters from past dates not yet checked off.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--hairline)]">
               <span className="text-[10px] font-bold text-[var(--muted)] uppercase">End Date Delay</span>
-              <div className="text-2xl font-black text-amber-500 mt-1">+{metrics.backlogDays} Days</div>
+              <div className="text-2xl font-black text-[var(--ink)] mt-1">+{metrics.backlogDays} Days</div>
               <p className="text-[11px] text-[var(--muted)] mt-0.5">
                 Target date shifted from {formatFriendlyDate(metrics.originalEndDate)} to {formatFriendlyDate(metrics.adjustedEndDate)}
               </p>
@@ -3423,7 +3434,7 @@ export function StrategyBuilder() {
 
             <div className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--hairline)]">
               <span className="text-[10px] font-bold text-[var(--muted)] uppercase">Available Recovery Slots</span>
-              <div className="text-2xl font-black text-emerald-500 mt-1">{metrics.totalHolidays + metrics.totalSelfLeaves}</div>
+              <div className="text-2xl font-black text-[var(--ink)] mt-1">{metrics.totalHolidays + metrics.totalSelfLeaves}</div>
               <p className="text-[11px] text-[var(--muted)] mt-0.5">Holidays and self-leaves available to catch up.</p>
             </div>
           </div>
@@ -3432,8 +3443,8 @@ export function StrategyBuilder() {
           <div className="space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">Overdue Chapters:</h3>
             {metrics.backlogTasksCount === 0 ? (
-              <div className="p-6 text-center rounded-xl border border-dashed border-emerald-500/30 bg-emerald-500/[0.03]">
-                <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto mb-2" />
+              <div className="p-6 text-center rounded-xl border border-dashed border-[var(--hairline-strong)] bg-[var(--surface-2)]/40">
+                <CheckCircle2 className="w-8 h-8 text-[var(--ink)] mx-auto mb-2" />
                 <p className="text-sm font-bold text-[var(--ink)]">Zero Backlog! You are completely up to date.</p>
                 <p className="text-xs text-[var(--muted)] mt-0.5">All scheduled tasks prior to today have been completed.</p>
               </div>
@@ -3442,9 +3453,9 @@ export function StrategyBuilder() {
                 {plan.days
                   .filter((d) => d.date < todayIso && d.tasks.some((t) => !t.completed))
                   .map((d) => (
-                    <div key={d.date} className="p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/[0.02] space-y-2">
+                    <div key={d.date} className="p-3.5 rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface-2)]/40 space-y-2">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-rose-600 dark:text-rose-400">
+                        <span className="font-bold text-[var(--ink)]">
                           Scheduled for {formatFriendlyDate(d.date)}
                         </span>
                         <button
@@ -3462,7 +3473,7 @@ export function StrategyBuilder() {
                             triggerToast("Marked date tasks completed!");
                             sfxSuccess();
                           }}
-                          className="text-[11px] font-semibold text-[var(--accent)] hover:underline"
+                          className="text-[11px] font-semibold text-[var(--ink)] hover:underline cursor-pointer"
                         >
                           Mark all done
                         </button>
@@ -3478,7 +3489,7 @@ export function StrategyBuilder() {
                               </span>
                               <button
                                 onClick={() => handleToggleTask(d.date, t.id)}
-                                className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-bold hover:bg-emerald-500/20"
+                                className="px-2 py-0.5 rounded bg-[var(--accent)] text-[var(--accent-ink)] font-bold hover:opacity-90 cursor-pointer"
                               >
                                 Done
                               </button>
@@ -3526,7 +3537,7 @@ export function StrategyBuilder() {
                   />
                   <button
                     onClick={handleCopyShareLink}
-                    className="px-3.5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-opacity"
+                    className="px-3.5 py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-opacity cursor-pointer"
                   >
                     {copiedLink ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     <span>{copiedLink ? "Copied!" : "Copy"}</span>
@@ -3538,7 +3549,7 @@ export function StrategyBuilder() {
                 <span className="text-xs text-[var(--muted)]">Need raw JSON export?</span>
                 <button
                   onClick={handleCopyPlanJson}
-                  className="text-xs font-bold text-[var(--accent)] hover:underline flex items-center gap-1"
+                  className="text-xs font-bold text-[var(--accent)] hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{copiedJson ? "Copied JSON!" : "Copy Plan JSON"}</span>
@@ -3580,7 +3591,7 @@ export function StrategyBuilder() {
               />
 
               {importError && (
-                <div className="text-xs font-semibold text-rose-500 flex items-center gap-1.5">
+                <div className="text-xs font-semibold text-[var(--ink)] flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                   <span>{importError}</span>
                 </div>
@@ -3589,13 +3600,13 @@ export function StrategyBuilder() {
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   onClick={() => setShowImportModal(false)}
-                  className="px-4 py-2 rounded-xl surface-elevated border border-[var(--hairline)] text-xs font-semibold hover:bg-[var(--surface-2)] transition-colors"
+                  className="px-4 py-2 rounded-xl surface-elevated border border-[var(--hairline)] text-xs font-semibold hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleImportPlan}
-                  className="px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
                 >
                   <Upload className="w-4 h-4" />
                   <span>Load Strategy</span>
@@ -3705,10 +3716,10 @@ export function StrategyBuilder() {
               <div className="space-y-1">
                 <label className="font-bold text-[var(--ink)] flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <Youtube className="w-3.5 h-3.5 text-red-500" />
+                    <Youtube className="w-3.5 h-3.5 text-[var(--ink)]" />
                     <span>YouTube Lecture Video Link (Optional):</span>
                   </span>
-                  <span className="text-[10px] text-emerald-500 font-semibold flex items-center gap-1">
+                  <span className="text-[10px] text-[var(--muted)] font-semibold flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
                     Ad-Shield Mode
                   </span>
@@ -3738,13 +3749,13 @@ export function StrategyBuilder() {
               <div className="flex items-center justify-end gap-2 pt-3">
                 <button
                   onClick={() => setShowAddTaskModal(false)}
-                  className="px-4 py-2 rounded-xl surface-elevated border border-[var(--hairline)] font-semibold hover:bg-[var(--surface-2)] transition-colors"
+                  className="px-4 py-2 rounded-xl surface-elevated border border-[var(--hairline)] font-semibold hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSaveNewTask}
-                  className="px-4 py-2 rounded-xl bg-[var(--accent)] text-white font-bold hover:opacity-90 transition-opacity"
+                  className="px-4 py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] font-bold hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   Add Chapter
                 </button>
@@ -3825,9 +3836,9 @@ export function StrategyBuilder() {
                     key={days}
                     type="button"
                     onClick={() => handleWizardDurationChange(days)}
-                    className={`px-2 py-0.5 rounded-lg text-[11px] font-bold border transition-colors ${
+                    className={`px-2 py-0.5 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
                       wizardDuration === days
-                        ? "bg-[var(--accent)] text-white border-[var(--accent)]"
+                        ? "bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]"
                         : "surface-elevated border-[var(--hairline)] text-[var(--muted)] hover:text-[var(--ink)]"
                     }`}
                   >
@@ -3886,13 +3897,13 @@ export function StrategyBuilder() {
               <div className="flex items-center justify-end gap-2 pt-3">
                 <button
                   onClick={() => setShowNewPlanModal(false)}
-                  className="px-4 py-2 rounded-xl surface-elevated border border-[var(--hairline)] font-semibold hover:bg-[var(--surface-2)] transition-colors"
+                  className="px-4 py-2 rounded-xl surface-elevated border border-[var(--hairline)] font-semibold hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleCreateNewPlan}
-                  className="px-4 py-2 rounded-xl bg-[var(--accent)] text-white font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>{wizardMakeBlank ? "Create Blank Strategy" : "Generate Strategy"}</span>
@@ -3909,13 +3920,13 @@ export function StrategyBuilder() {
           <div className="surface-elevated max-w-2xl w-full rounded-3xl border border-[var(--hairline)] p-6 space-y-4 shadow-2xl max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center shadow-sm">
+                <div className="w-9 h-9 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center shadow-sm">
                   <Bot className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-bold text-base text-[var(--ink)] flex items-center gap-2">
                     <span>AI Strategy Prompt Builder</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)]">
                       Compatible with ChatGPT, Claude, Gemini
                     </span>
                   </h3>
@@ -3934,9 +3945,9 @@ export function StrategyBuilder() {
 
             <div className="space-y-3.5 text-xs overflow-y-auto pr-1 flex-1">
               {/* How it works banner */}
-              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-purple-500/10 via-indigo-500/10 to-blue-500/10 border border-purple-500/20 space-y-1.5">
+              <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline-strong)] space-y-1.5">
                 <div className="font-bold text-[var(--ink)] flex items-center gap-1.5 text-xs">
-                  <Sparkles className="w-4 h-4 text-purple-500" />
+                  <Sparkles className="w-4 h-4 text-[var(--ink)]" />
                   <span>How to use with other AI (ChatGPT / Claude / Gemini):</span>
                 </div>
                 <ol className="list-decimal list-inside space-y-1 text-[var(--muted)] text-[11px] leading-relaxed">
@@ -3952,7 +3963,7 @@ export function StrategyBuilder() {
                 <span className="text-[11px] font-medium text-[var(--muted)]">
                   📅 Synced by Today: <strong className="text-[var(--ink)]">{formatLongDate(metrics.todayDate)}</strong>
                 </span>
-                <span className="text-[11px] font-semibold text-purple-600 dark:text-purple-400">
+                <span className="text-[11px] font-semibold text-[var(--ink)]">
                   {metrics.remainingDaysFromToday} study days remaining until finish target ({formatFriendlyDate(metrics.adjustedEndDate)})
                 </span>
               </div>
@@ -3989,7 +4000,7 @@ export function StrategyBuilder() {
                 <div className="space-y-0.5">
                   <div className="font-bold text-[var(--ink)] flex items-center gap-1.5">
                     <span>Include Current Plan in Prompt</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.2 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                    <span className="text-[10px] font-semibold px-2 py-0.2 rounded-full bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline)]">
                       {plan.days.length} days / {plan.days.reduce((acc, d) => acc + d.tasks.length, 0)} tasks
                     </span>
                   </div>
@@ -4006,12 +4017,12 @@ export function StrategyBuilder() {
                     setAiIncludeCurrentPlan(!aiIncludeCurrentPlan);
                   }}
                   className={`w-12 h-6.5 flex items-center rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
-                    aiIncludeCurrentPlan ? "bg-purple-600" : "bg-[var(--surface-2)] border border-[var(--hairline)]"
+                    aiIncludeCurrentPlan ? "bg-[var(--accent)]" : "bg-[var(--surface-2)] border border-[var(--hairline)]"
                   }`}
                 >
                   <div
-                    className={`bg-white w-4.5 h-4.5 rounded-full shadow-md transform transition-transform ${
-                      aiIncludeCurrentPlan ? "translate-x-5.5" : "translate-x-0"
+                    className={`w-4.5 h-4.5 rounded-full shadow-md transform transition-transform ${
+                      aiIncludeCurrentPlan ? "translate-x-5.5 bg-[var(--accent-ink)]" : "translate-x-0 bg-[var(--ink)]"
                     }`}
                   />
                 </button>
@@ -4023,7 +4034,7 @@ export function StrategyBuilder() {
                   <label className="font-bold text-[var(--ink)]">
                     Generated Prompt Preview (with Exact Chapter Catalog &amp; JSON Schema):
                   </label>
-                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
+                  <span className="text-[10px] text-[var(--ink)] font-bold">
                     {aiIncludeCurrentPlan ? "Includes Full Current Plan" : "Clean Slate Mode"}
                   </span>
                 </div>
@@ -4052,7 +4063,7 @@ export function StrategyBuilder() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setShowAiPromptModal(false)}
-                    className="px-4 py-2 rounded-xl surface-elevated border border-[var(--hairline)] font-semibold hover:bg-[var(--surface-2)] transition-colors"
+                    className="px-4 py-2 rounded-xl surface-elevated border border-[var(--hairline)] font-semibold hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                   >
                     Close
                   </button>
@@ -4076,7 +4087,7 @@ export function StrategyBuilder() {
                       sfxSuccess();
                       setTimeout(() => setAiCopiedPrompt(false), 3000);
                     }}
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold hover:opacity-95 shadow transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] font-bold hover:opacity-90 shadow transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     {aiCopiedPrompt ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     <span>{aiCopiedPrompt ? "Prompt Copied!" : "Copy AI Prompt"}</span>
@@ -4097,11 +4108,7 @@ export function StrategyBuilder() {
           >
             <div className="flex items-start gap-4">
               <div
-                className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-inner ${
-                  confirmDialog.isDestructive
-                    ? "bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400"
-                    : "bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400"
-                }`}
+                className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-inner bg-[var(--surface-2)] border border-[var(--hairline-strong)] text-[var(--ink)]"
               >
                 <AlertTriangle className="w-6 h-6" />
               </div>
@@ -4131,11 +4138,7 @@ export function StrategyBuilder() {
                 onClick={() => {
                   confirmDialog.onConfirm();
                 }}
-                className={`px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition-all cursor-pointer flex items-center gap-1.5 ${
-                  confirmDialog.isDestructive
-                    ? "bg-rose-600 hover:bg-rose-700 active:scale-95 shadow-rose-600/20"
-                    : "bg-[var(--accent)] hover:opacity-90 active:scale-95"
-                }`}
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] hover:opacity-90 active:scale-95 shadow-md transition-all cursor-pointer flex items-center gap-1.5"
               >
                 {confirmDialog.isDestructive ? (
                   <Trash2 className="w-3.5 h-3.5" />
@@ -4158,7 +4161,7 @@ export function StrategyBuilder() {
           >
             <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-red-600/10 text-red-500 border border-red-500/20 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)] flex items-center justify-center">
                   <Youtube className="w-5 h-5" />
                 </div>
                 <div>
@@ -4180,8 +4183,8 @@ export function StrategyBuilder() {
 
             <div className="space-y-3.5 text-xs">
               {/* Ad-Shield feature note */}
-              <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
-                <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-500" />
+              <div className="p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)] flex items-center gap-2 text-[var(--ink)]">
+                <ShieldCheck className="w-4 h-4 shrink-0 text-[var(--ink)]" />
                 <span className="text-[11px] leading-relaxed">
                   In-App Player includes <strong>Ad-Shield mode</strong>, speed controls (0.5x–2x), and real-time study progress timer.
                 </span>
@@ -4242,7 +4245,7 @@ export function StrategyBuilder() {
                     <div className="text-[11px] font-bold text-[var(--ink)] truncate">
                       {videoEditModal.videoTitle || videoEditModal.taskName}
                     </div>
-                    <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                    <div className="text-[10px] text-[var(--ink)] font-semibold flex items-center gap-1">
                       <Check className="w-3 h-3" /> Valid YouTube Link Detected
                     </div>
                   </div>
@@ -4261,7 +4264,7 @@ export function StrategyBuilder() {
                         ""
                       );
                     }}
-                    className="px-3 py-1.5 rounded-xl border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl border border-[var(--hairline-strong)] text-[var(--ink)] hover:bg-[var(--surface-2)] text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3 h-3" />
                     <span>Remove Video</span>
@@ -4284,7 +4287,7 @@ export function StrategyBuilder() {
                         videoEditModal.videoTitle
                       );
                     }}
-                    className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs shadow transition-all cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-1.5 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] font-bold text-xs shadow transition-all cursor-pointer flex items-center gap-1.5"
                   >
                     <Check className="w-3.5 h-3.5" />
                     <span>Save Video</span>
@@ -4324,7 +4327,7 @@ export function StrategyBuilder() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)] flex items-center justify-center shrink-0">
                   {authMode === "register" ? (
                     <UserPlus className="w-5 h-5" />
                   ) : authMode === "otp" ? (
@@ -4413,7 +4416,7 @@ export function StrategyBuilder() {
 
             {/* Error banner */}
             {authError && (
-              <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold flex items-center gap-2">
+              <div className="p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline-strong)] text-[var(--ink)] text-xs font-semibold flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{authError}</span>
               </div>
@@ -4503,7 +4506,7 @@ export function StrategyBuilder() {
                     <button
                       type="submit"
                       disabled={authIsLoading || !authEmail.trim() || !authPassword}
-                      className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 disabled:opacity-50 text-[var(--accent-ink)] text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <LogIn className="w-3.5 h-3.5" />
                       <span>{authIsLoading ? "Signing In..." : "Sign In"}</span>
@@ -4599,7 +4602,7 @@ export function StrategyBuilder() {
                     <button
                       type="submit"
                       disabled={authIsLoading || !authEmail.trim() || authPassword.length < 6}
-                      className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 disabled:opacity-50 text-[var(--accent-ink)] text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <UserPlus className="w-3.5 h-3.5" />
                       <span>{authIsLoading ? "Creating..." : "Create Account"}</span>
@@ -4634,7 +4637,7 @@ export function StrategyBuilder() {
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-indigo-500/5 border border-indigo-500/20 text-xs text-[var(--muted)] leading-relaxed">
+                    <div className="p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)] text-xs text-[var(--muted)] leading-relaxed">
                       🔐 We will deliver an <strong>8-digit verification code</strong> directly to your email inbox. Works across all devices.
                     </div>
 
@@ -4650,7 +4653,7 @@ export function StrategyBuilder() {
                         type="button"
                         onClick={handleSendAuthOtp}
                         disabled={authIsLoading || !authEmail.trim()}
-                        className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 disabled:opacity-50 text-[var(--accent-ink)] text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>{authIsLoading ? "Sending OTP..." : "Send 8-Digit OTP"}</span>
@@ -4680,7 +4683,7 @@ export function StrategyBuilder() {
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-[var(--ink)] flex items-center justify-between">
                         <span>Enter 8-Digit Verification Code:</span>
-                        <span className="text-[10px] text-purple-600 dark:text-purple-400 font-bold">8 Digits</span>
+                        <span className="text-[10px] text-[var(--ink)] font-bold">8 Digits</span>
                       </label>
                       <input
                         type="text"
@@ -4717,7 +4720,7 @@ export function StrategyBuilder() {
                           type="button"
                           onClick={handleVerifyAuthOtp}
                           disabled={authIsLoading || authOtp.length !== 8}
-                          className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 disabled:opacity-50 text-[var(--accent-ink)] text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>{authIsLoading ? "Verifying..." : "Verify & Sign In"}</span>
@@ -4742,13 +4745,13 @@ export function StrategyBuilder() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center shadow-sm">
                   <Share className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-bold text-base text-[var(--ink)] flex items-center gap-2">
                     <span>Easy Share Strategy</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)]">
                       Saved in DB ☁️
                     </span>
                   </h3>
@@ -4772,7 +4775,7 @@ export function StrategyBuilder() {
                   <span className="font-bold text-[var(--muted)] uppercase tracking-wider text-[10px]">
                     🔑 Strategy Short Code:
                   </span>
-                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <span className="text-[10px] text-[var(--ink)] font-semibold">
                     1-Click Load for Friends
                   </span>
                 </div>
@@ -4789,9 +4792,9 @@ export function StrategyBuilder() {
                       sfxSuccess();
                       setTimeout(() => setCopiedShortCode(false), 2500);
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white border border-[var(--hairline)] text-xs font-bold transition-all flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] border border-[var(--hairline)] text-xs font-bold transition-all flex items-center gap-1 cursor-pointer"
                   >
-                    {copiedShortCode ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedShortCode ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedShortCode ? "Copied!" : "Copy Code"}</span>
                   </button>
                 </div>
@@ -4822,7 +4825,7 @@ export function StrategyBuilder() {
                       sfxSuccess();
                       setTimeout(() => setCopiedShareUrl(false), 2500);
                     }}
-                    className="px-3.5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold shadow hover:opacity-90 transition-opacity flex items-center gap-1 cursor-pointer shrink-0"
+                    className="px-3.5 py-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold shadow hover:opacity-90 transition-opacity flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     {copiedShareUrl ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedShareUrl ? "Copied!" : "Copy Link"}</span>
@@ -4838,7 +4841,7 @@ export function StrategyBuilder() {
                     href={getSocialShareLinks(plan, easyShareUrl, easyShortCode).whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
+                    className="p-2.5 rounded-xl surface-elevated hover:bg-[var(--surface-2)] border border-[var(--hairline)] font-bold text-center text-[var(--ink)] flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <span>💬 WhatsApp</span>
                   </a>
@@ -4847,7 +4850,7 @@ export function StrategyBuilder() {
                     href={getSocialShareLinks(plan, easyShareUrl, easyShortCode).telegram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/20 font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
+                    className="p-2.5 rounded-xl surface-elevated hover:bg-[var(--surface-2)] border border-[var(--hairline)] font-bold text-center text-[var(--ink)] flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <span>✈️ Telegram</span>
                   </a>
@@ -4884,7 +4887,7 @@ export function StrategyBuilder() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center shadow-sm">
                   <Settings className="w-5 h-5" />
                 </div>
                 <div>
@@ -4906,7 +4909,7 @@ export function StrategyBuilder() {
               <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <Cloud className="w-4 h-4 text-emerald-500" />
+                    <Cloud className="w-4 h-4 text-[var(--ink)]" />
                     <div>
                       <div className="text-xs font-bold text-[var(--ink)]">
                         {authUser ? authUser.displayName : "Guest User (Local Storage)"}
@@ -4922,7 +4925,7 @@ export function StrategyBuilder() {
                         handleLogout();
                         setShowSettingsModal(false);
                       }}
-                      className="px-2.5 py-1.5 rounded-xl border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-xl border border-[var(--hairline-strong)] text-[var(--ink)] hover:bg-[var(--surface)] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <LogOut className="w-3 h-3" />
                       <span>Log Out</span>
@@ -4933,7 +4936,7 @@ export function StrategyBuilder() {
                         setShowSettingsModal(false);
                         setShowAuthModal(true);
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <LogIn className="w-3.5 h-3.5" />
                       <span>Log In</span>
@@ -4945,13 +4948,13 @@ export function StrategyBuilder() {
                   <span>Cloud DB Sync:</span>
                   <div className="flex items-center gap-2">
                     {authUser ? (
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="font-bold text-[var(--ink)] flex items-center gap-1">
+                        <span className="w-2 h-2 rounded-full bg-[var(--ink)] animate-pulse" />
                         <span>{dbSyncStatus === "saving" ? "Syncing..." : "Active (DB Table)"}</span>
                       </span>
                     ) : (
-                      <span className="font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-amber-500" />
+                      <span className="font-semibold text-[var(--muted)] flex items-center gap-1">
+                        <span className="w-2 h-2 rounded-full bg-[var(--muted)]" />
                         <span>Disabled (Sign In Required)</span>
                       </span>
                     )}
@@ -4983,7 +4986,7 @@ export function StrategyBuilder() {
                       }}
                       className="px-2.5 py-1 rounded-lg surface-elevated border border-[var(--hairline)] hover:bg-[var(--surface-2)] text-[11px] font-bold text-[var(--ink)] flex items-center gap-1 cursor-pointer"
                     >
-                      {copiedShortCode ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                      {copiedShortCode ? <Check className="w-3 h-3 text-[var(--ink)]" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedShortCode ? "Copied" : "Copy Code"}</span>
                     </button>
                   </div>
@@ -4993,14 +4996,14 @@ export function StrategyBuilder() {
                 <div className="pt-2 border-t border-[var(--hairline)] space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-red-600/10 text-red-600 flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-lg bg-[var(--surface)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center shrink-0">
                         <Youtube className="w-4 h-4" />
                       </div>
                       <div>
                         <div className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                           <span>YouTube Premium Account</span>
                           {googleConnectedUser && (
-                            <span className="text-[10px] font-black px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-500 border border-amber-500/30">
+                            <span className="text-[10px] font-black px-1.5 py-0.2 rounded bg-[var(--accent)] text-[var(--accent-ink)]">
                               ★ Active
                             </span>
                           )}
@@ -5015,7 +5018,7 @@ export function StrategyBuilder() {
                     {googleConnectedUser ? (
                       <button
                         onClick={handleDisconnectGoogleUser}
-                        className="px-2 py-1 rounded-xl border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 text-xs font-semibold cursor-pointer transition-colors"
+                        className="px-2 py-1 rounded-xl border border-[var(--hairline-strong)] text-[var(--ink)] hover:bg-[var(--surface)] text-xs font-semibold cursor-pointer transition-colors"
                       >
                         Disconnect
                       </button>
@@ -5024,7 +5027,7 @@ export function StrategyBuilder() {
                         onClick={() => {
                           setShowGoogleConnectModal(true);
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] text-xs font-bold shadow-sm transition-all flex items-center gap-1 cursor-pointer"
                       >
                         <Youtube className="w-3.5 h-3.5" />
                         <span>Connect</span>
@@ -5053,7 +5056,7 @@ export function StrategyBuilder() {
                     <button
                       onClick={() => handleLoadByCode()}
                       disabled={isLoadingCode || !codeToLoad.trim()}
-                      className="px-3 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-90 disabled:opacity-40 transition-opacity flex items-center gap-1 cursor-pointer shrink-0"
+                      className="px-3 py-1.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold hover:opacity-90 disabled:opacity-40 transition-opacity flex items-center gap-1 cursor-pointer shrink-0"
                     >
                       {isLoadingCode ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Cloud className="w-3.5 h-3.5" />}
                       <span>Load</span>
@@ -5072,7 +5075,7 @@ export function StrategyBuilder() {
                   onClick={handleCopyFullAppJson}
                   className="p-3 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-elevated)] border border-[var(--hairline)] hover:border-[var(--accent)] text-left transition-all flex items-start gap-2.5 cursor-pointer"
                 >
-                  <div className="w-7 h-7 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-xl bg-[var(--surface-elevated)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center shrink-0 mt-0.5">
                     <Download className="w-4 h-4" />
                   </div>
                   <div>
@@ -5080,6 +5083,25 @@ export function StrategyBuilder() {
                     <div className="text-[11px] text-[var(--muted)]">Tasks, partials, schedule &amp; settings</div>
                   </div>
                 </button>
+
+                {/* Download Source (.zip) */}
+                <a
+                  href="/class-12th-src.zip"
+                  download="class-12th-src.zip"
+                  onClick={() => {
+                    sfxClick();
+                    triggerToast("Downloading Class 12th app src.zip...");
+                  }}
+                  className="p-3 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-elevated)] border border-[var(--hairline)] hover:border-[var(--accent)] text-left transition-all flex items-start gap-2.5 cursor-pointer"
+                >
+                  <div className="w-7 h-7 rounded-xl bg-[var(--surface-elevated)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center shrink-0 mt-0.5">
+                    <Download className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-[var(--ink)]">Download Source (.zip)</div>
+                    <div className="text-[11px] text-[var(--muted)]">Complete Class 12th /src codebase archive</div>
+                  </div>
+                </a>
 
                 {/* AI Prompt Builder */}
                 <button
@@ -5090,7 +5112,7 @@ export function StrategyBuilder() {
                   }}
                   className="p-3 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-elevated)] border border-[var(--hairline)] hover:border-[var(--accent)] text-left transition-all flex items-start gap-2.5 cursor-pointer"
                 >
-                  <div className="w-7 h-7 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-xl bg-[var(--surface-elevated)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center shrink-0 mt-0.5">
                     <Bot className="w-4 h-4" />
                   </div>
                   <div>
@@ -5108,7 +5130,7 @@ export function StrategyBuilder() {
                   }}
                   className="p-3 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-elevated)] border border-[var(--hairline)] hover:border-[var(--accent)] text-left transition-all flex items-start gap-2.5 cursor-pointer"
                 >
-                  <div className="w-7 h-7 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-xl bg-[var(--surface-elevated)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center shrink-0 mt-0.5">
                     <Copy className="w-4 h-4" />
                   </div>
                   <div>
@@ -5126,7 +5148,7 @@ export function StrategyBuilder() {
                   }}
                   className="p-3 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-elevated)] border border-[var(--hairline)] hover:border-[var(--accent)] text-left transition-all flex items-start gap-2.5 cursor-pointer"
                 >
-                  <div className="w-7 h-7 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-xl bg-[var(--surface-elevated)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center shrink-0 mt-0.5">
                     <RefreshCw className="w-4 h-4" />
                   </div>
                   <div>
@@ -5141,9 +5163,9 @@ export function StrategyBuilder() {
                     setShowSettingsModal(false);
                     handleClearAllStrategyTasks();
                   }}
-                  className="p-3 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-elevated)] border border-[var(--hairline)] hover:border-amber-500/40 text-left transition-all flex items-start gap-2.5 cursor-pointer"
+                  className="p-3 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-elevated)] border border-[var(--hairline)] hover:border-[var(--hairline-strong)] text-left transition-all flex items-start gap-2.5 cursor-pointer"
                 >
-                  <div className="w-7 h-7 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-xl bg-[var(--surface-elevated)] text-[var(--ink)] border border-[var(--hairline)] flex items-center justify-center shrink-0 mt-0.5">
                     <Trash2 className="w-4 h-4" />
                   </div>
                   <div>
@@ -5156,8 +5178,8 @@ export function StrategyBuilder() {
 
             {/* Section 3: Danger Zone */}
             <div className="space-y-2 pt-2 border-t border-[var(--hairline)]">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-rose-500">Reset Options</div>
-              <div className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-rose-500/5 border border-rose-500/20">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">Reset Options</div>
+              <div className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline-strong)]">
                 <div>
                   <div className="text-xs font-bold text-[var(--ink)]">Reset to Standard CBSE Plan</div>
                   <div className="text-[11px] text-[var(--muted)]">Restore official Class 12th defaults</div>
@@ -5167,7 +5189,7 @@ export function StrategyBuilder() {
                     setShowSettingsModal(false);
                     handleFullResetEntirePlan();
                   }}
-                  className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-sm transition-all shrink-0 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] text-xs font-bold shadow-sm transition-all shrink-0 cursor-pointer"
                 >
                   Reset Plan
                 </button>
@@ -5197,7 +5219,7 @@ export function StrategyBuilder() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-indigo-500/15 text-indigo-500 border border-indigo-500/30 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)] flex items-center justify-center shrink-0">
                   <Scissors className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -5271,7 +5293,7 @@ export function StrategyBuilder() {
                     }}
                     className={`w-7 h-7 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                       splitModal.partsCount === cnt
-                        ? "bg-[var(--accent)] text-white shadow-xs"
+                        ? "bg-[var(--accent)] text-[var(--accent-ink)] shadow-xs"
                         : "surface-elevated border border-[var(--hairline)] text-[var(--muted)] hover:text-[var(--ink)]"
                     }`}
                   >
@@ -5372,7 +5394,7 @@ export function StrategyBuilder() {
               </button>
               <button
                 onClick={handleApplySplit}
-                className="px-5 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Scissors className="w-3.5 h-3.5" />
                 <span>Apply Partial Split</span>
@@ -5391,7 +5413,7 @@ export function StrategyBuilder() {
           >
             <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 border border-amber-500/30 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--hairline-strong)] flex items-center justify-center shrink-0">
                   <RefreshCw className="w-5 h-5" />
                 </div>
                 <div>
@@ -5407,24 +5429,24 @@ export function StrategyBuilder() {
               </button>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-300 space-y-1.5">
+            <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline-strong)] text-xs text-[var(--ink)] space-y-1.5">
               <div className="font-bold flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Data-Safe Re-balancing Guarantee</span>
               </div>
-              <p className="text-[11px] leading-relaxed">
-                Completed tasks in past dates will <strong>never be modified or moved</strong>. Only pending/incomplete tasks are rescheduled forward starting from today ({formatFriendlyDate(todayIso)}) without exceeding daily study hours.
+              <p className="text-[11px] leading-relaxed text-[var(--muted)]">
+                Completed tasks in past dates will <strong className="text-[var(--ink)]">never be modified or moved</strong>. Only pending/incomplete tasks are rescheduled forward starting from today ({formatFriendlyDate(todayIso)}) without exceeding daily study hours.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)]">
                 <span className="text-[10px] font-bold text-[var(--muted)] uppercase">Pending Tasks to Shift</span>
-                <div className="text-xl font-black text-rose-500 mt-1">{getOverduePendingTasks().length} Chapters</div>
+                <div className="text-xl font-black text-[var(--ink)] mt-1">{getOverduePendingTasks().length} Chapters</div>
               </div>
               <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)]">
                 <span className="text-[10px] font-bold text-[var(--muted)] uppercase">Starting Reschedule Date</span>
-                <div className="text-xl font-black text-emerald-500 mt-1">Today</div>
+                <div className="text-xl font-black text-[var(--ink)] mt-1">Today</div>
               </div>
             </div>
 
@@ -5451,7 +5473,7 @@ export function StrategyBuilder() {
               </button>
               <button
                 onClick={handleConfirmAutoShift}
-                className="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-black font-extrabold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] font-extrabold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Confirm &amp; Auto-Shift Schedule</span>
@@ -5470,7 +5492,7 @@ export function StrategyBuilder() {
           >
             <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center shadow-sm">
                   <Youtube className="w-5 h-5" />
                 </div>
                 <div>
@@ -5500,7 +5522,7 @@ export function StrategyBuilder() {
                   value={googleInputEmail}
                   onChange={(e) => setGoogleInputEmail(e.target.value)}
                   placeholder="e.g. student@gmail.com"
-                  className="w-full mt-1 px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-xs text-[var(--ink)] focus:outline-none focus:border-red-500"
+                  className="w-full mt-1 px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
               <div>
@@ -5510,7 +5532,7 @@ export function StrategyBuilder() {
                   value={googleInputName}
                   onChange={(e) => setGoogleInputName(e.target.value)}
                   placeholder="e.g. Aman Sharma"
-                  className="w-full mt-1 px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-xs text-[var(--ink)] focus:outline-none focus:border-red-500"
+                  className="w-full mt-1 px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
             </div>
@@ -5529,7 +5551,7 @@ export function StrategyBuilder() {
                   handleConnectGoogleUser(email, name);
                   setShowGoogleConnectModal(false);
                 }}
-                className="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 text-[var(--accent-ink)] text-xs font-bold shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Youtube className="w-3.5 h-3.5" />
                 <span>Connect Google Account</span>
