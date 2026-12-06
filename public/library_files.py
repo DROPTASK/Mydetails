@@ -1,7 +1,6 @@
 # Library Management System
 # Class 12 Computer Science Project
-# Made by - (Student Name)
-# This program uses files only (no database)
+# Made by - VANSH KUMAR (Class - XII-B , BBSSM SSS , Meerut)
 
 import pickle   # for binary file
 import csv      # for csv file

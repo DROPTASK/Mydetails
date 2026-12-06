@@ -6,7 +6,7 @@ const PROJECT_PY_PATH = "/library_files.py";
 
 export const LIBRARY_MANAGEMENT_PYTHON_CODE = `# Library Management System
 # Class 12 Computer Science Project
-# Made by - VANSH KUMAR (Class XII-B , BBSSM SSS , Meeru)
+# Made by - VANSH KUMAR (Class - XII-B , BBSSM SSS , Meerut)
 
 import pickle   # for binary file
 import csv      # for csv file
